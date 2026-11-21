@@ -1,0 +1,31 @@
+
+> webkore@1.0.0 build
+> vite build --outDir C:/Users/felip/Downloads/WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 2310 modules transformed.
+
+(!) outDir C:\Users\felip\Downloads\WebkoreSlides\docs\tcc-auditoria\evidencias\build-webkore is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+../WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore/index.html                                0.67 kB │ gzip:   0.40 kB
+../WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore/assets/EvolutionPlot-biInXUTN.css         2.02 kB │ gzip:   0.66 kB
+../WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore/assets/AvaliacaoPosicao-CV7xSr2R.css      3.63 kB │ gzip:   1.05 kB
+../WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore/assets/treinamentosPagina-BdvtKrwB.css    7.19 kB │ gzip:   1.81 kB
+../WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore/assets/PrincipalTreinador-Bii1FMUB.css    8.28 kB │ gzip:   1.99 kB
+../WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore/assets/AtletasTreinador-DwGkrrxA.css      9.57 kB │ gzip:   2.32 kB
+../WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore/assets/index-BhRU66We.css                57.99 kB │ gzip:  10.62 kB
+../WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore/assets/PainelAtleta-BwEdAKy8.js           3.15 kB │ gzip:   1.45 kB
+../WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore/assets/GraficoEvolucao-CBu6Mymk.js        3.60 kB │ gzip:   1.61 kB
+../WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore/assets/HistoricoTreinos-8Za-1by7.js       4.68 kB │ gzip:   1.72 kB
+../WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore/assets/ConfigsTreinador-Baqpzj8c.js       8.16 kB │ gzip:   3.25 kB
+../WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore/assets/PrincipalTreinador-DyHqwo3u.js     9.77 kB │ gzip:   3.71 kB
+../WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore/assets/AvaliacaoPosicao-BK_M0PKu.js      12.36 kB │ gzip:   5.00 kB
+../WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore/assets/treinamentosPagina-BH1ajMHK.js    14.67 kB │ gzip:   4.93 kB
+../WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore/assets/AtletasTreinador-C1ISkEQ_.js      16.55 kB │ gzip:   6.41 kB
+../WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore/assets/index-BR_Smi-A.js                264.25 kB │ gzip:  82.67 kB
+../WebkoreSlides/docs/tcc-auditoria/evidencias/build-webkore/assets/EvolutionPlot-d5AJFlBq.js        372.40 kB │ gzip: 110.88 kB
+✓ built in 14.53s

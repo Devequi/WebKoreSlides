@@ -1,0 +1,22 @@
+{
+  "02-requisitos-funcionais.md": {
+    "quantidade": 32,
+    "colunas": 5,
+    "prioridades": "válidas",
+    "referencias": "existentes"
+  },
+  "03-requisitos-nao-funcionais.md": {
+    "quantidade": 22,
+    "colunas": 5,
+    "prioridades": "válidas",
+    "referencias": "existentes"
+  },
+  "casosDeUso": {
+    "quantidade": 32,
+    "metadadosObrigatorios": true,
+    "alternativosExcecoes": true,
+    "passosReferenciadosValidos": true
+  },
+  "dependenciasRF": "sem ciclos",
+  "linksDeEvidencias": "válidos"
+}

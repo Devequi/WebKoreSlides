@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-19T15:55:02.211Z",
+  "results": [
+    {
+      "name": "Cadastro autentica e mantém sessão válida sem vazar hash",
+      "status": "passed"
+    },
+    {
+      "name": "Endpoints protegidos rejeitam ausência de autenticação",
+      "status": "passed"
+    },
+    {
+      "name": "Assinatura adulterada, expiração, algoritmo, issuer, audience e claims inválidos são rejeitados",
+      "status": "passed"
+    },
+    {
+      "name": "Logout revoga cópia do JWT, persiste em outra instância e preserva outra sessão",
+      "status": "passed"
+    },
+    {
+      "name": "Troca de senha invalida todas as sessões e tokens emitidos com versão anterior",
+      "status": "passed"
+    },
+    {
+      "name": "Outro treinador e atleta não podem editar ou excluir equipe alheia",
+      "status": "passed"
+    },
+    {
+      "name": "Vínculo pendente não concede leitura de treinos nem funções administrativas",
+      "status": "passed"
+    },
+    {
+      "name": "Campos privilegiados e identidade de terceiros não são alteráveis",
+      "status": "passed"
+    },
+    {
+      "name": "Objetos malformados, identificadores e presença inválida retornam erro controlado",
+      "status": "passed"
+    },
+    {
+      "name": "CORS bloqueia origem externa e aceita somente origem configurada; headers e limite de corpo ativos",
+      "status": "passed"
+    },
+    {
+      "name": "Rate limit real responde 429 com Retry-After sem confiar em X-Forwarded-For",
+      "status": "passed"
+    },
+    {
+      "name": "Exclusão da conta remove sessões e invalida cópias do JWT",
+      "status": "passed"
+    }
+  ]
+}

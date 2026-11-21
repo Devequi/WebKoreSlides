@@ -125,7 +125,7 @@ export function createPerformanceUniverse(renderer,camera){
     particleMat.uniforms.time.value=time;particleMat.uniforms.scatter.value=T.MathUtils.lerp(particleMat.uniforms.scatter.value,pose.scatter,reduced?1:.1);particleMat.uniforms.pointer.value.set(pointer.x,pointer.y);particleMat.uniforms.opacity.value=(state.index===9?.34:.68)*(.2+.8*reveal);
     rim.intensity=state.index===1?110:180;fill.intensity=state.index===9?95:130;
   }
-  function diagnostics(){let signature=2166136261;for(const n of current)signature=Math.imul(signature^Math.round(n*1000),16777619);return {chapter:state.index,step:state.step,progress:state.progress,pose:(signature>>>0).toString(16),camera:camera.position.toArray().map(n=>Math.round(n*1000)/1000).join(','),nodeCount:NODE_COUNT,geometryBudget:geometries.size,textureBudget:textures.size};}
+  function diagnostics(){let signature=2166136261;for(let i=0;i<current.length;i++)signature=Math.imul(signature^Math.round(current[i]*1000),16777619);const p=camera.position;return {chapter:state.index,step:state.step,progress:state.progress,pose:(signature>>>0).toString(16),camera:`${Math.round(p.x*1000)/1000},${Math.round(p.y*1000)/1000},${Math.round(p.z*1000)/1000}`,nodeCount:NODE_COUNT,geometryBudget:geometries.size,textureBudget:textures.size};}
   function dispose(){if(disposed)return;disposed=true;batches.forEach(b=>b.dispose());geometries.forEach(o=>o.dispose());materials.forEach(o=>o.dispose());textures.forEach(o=>o.dispose());scene.clear();}
   return {scene,setChapter,update,diagnostics,dispose};
 }

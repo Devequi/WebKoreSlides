@@ -1,0 +1,597 @@
+TAP version 13
+# Subtest: API explica porta ocupada, encerra com falha e preserva o processo existente
+not ok 1 - API explica porta ocupada, encerra com falha e preserva o processo existente
+  ---
+  duration_ms: 443.7073
+  type: 'test'
+  location: 'C:\\Users\\felip\\Downloads\\WebKore - Copia\\tests\\api-startup.test.js:7:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /já está em uso/. Input:
+    
+    'node:internal/modules/cjs/loader:1451\r\n' +
+      '  throw err;\r\n' +
+      '  ^\r\n' +
+      '\r\n' +
+      "Error: Cannot find module 'C:\\Users\\felip\\Downloads\\WebKore - Copia\\server\\indice.js'\r\n" +
+      '    at Module._resolveFilename (node:internal/modules/cjs/loader:1448:15)\r\n' +
+      '    at defaultResolveImpl (node:internal/modules/cjs/loader:1059:19)\r\n' +
+      '    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1064:22)\r\n' +
+      '    at Module._load (node:internal/modules/cjs/loader:1234:25)\r\n' +
+      '    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\r\n' +
+      '    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)\r\n' +
+      '    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n' +
+      '    at node:internal/main/run_main_module:33:47 {\r\n' +
+      "  code: 'MODULE_NOT_FOUND',\r\n" +
+      '  requireStack: []\r\n' +
+      '}\r\n' +
+      '\r\n' +
+      'Node.js v24.13.1\r\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    node:internal/modules/cjs/loader:1451
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Users\felip\Downloads\WebKore - Copia\server\indice.js'
+        at Module._resolveFilename (node:internal/modules/cjs/loader:1448:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1059:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1064:22)
+        at Module._load (node:internal/modules/cjs/loader:1234:25)
+        at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+        at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+        at node:internal/main/run_main_module:33:47 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v24.13.1
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/felip/Downloads/WebKore%20-%20Copia/tests/api-startup.test.js:23:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1110:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: API preserva health, respostas 401 e restrições do perfil atleta sem acessar o banco
+ok 2 - API preserva health, respostas 401 e restrições do perfil atleta sem acessar o banco
+  ---
+  duration_ms: 696.6317
+  type: 'test'
+  ...
+# Subtest: seed recusa execução sem senha configurada antes de acessar o banco
+ok 3 - seed recusa execução sem senha configurada antes de acessar o banco
+  ---
+  duration_ms: 347.3994
+  type: 'test'
+  ...
+# Subtest: limpeza exige modo teste e fixtures são bloqueadas em produção antes de acessar o banco
+ok 4 - limpeza exige modo teste e fixtures são bloqueadas em produção antes de acessar o banco
+  ---
+  duration_ms: 1111.9129
+  type: 'test'
+  ...
+# Subtest: elenco sem ID não abre o primeiro atleta e treino individual não mistura outros treinos
+ok 5 - elenco sem ID não abre o primeiro atleta e treino individual não mistura outros treinos
+  ---
+  duration_ms: 8153.7541
+  type: 'test'
+  ...
+# Subtest: lobbies compartilham estrutura ampla, separam criação/entrada e preservam ações por perfil
+ok 6 - lobbies compartilham estrutura ampla, separam criação/entrada e preservam ações por perfil
+  ---
+  duration_ms: 32.9599
+  type: 'test'
+  ...
+# Subtest: gráficos, resumo, histórico e critérios usam clique no card sem controles antigos
+ok 7 - gráficos, resumo, histórico e critérios usam clique no card sem controles antigos
+  ---
+  duration_ms: 29.15
+  type: 'test'
+  ...
+# Subtest: posição usa select de quatro opções, carrega seleção salva e preserva valor antigo no aviso
+ok 8 - posição usa select de quatro opções, carrega seleção salva e preserva valor antigo no aviso
+  ---
+  duration_ms: 5.5233
+  type: 'test'
+  ...
+# Subtest: perfil abre com edição recolhida e exibe a identificação e os indicadores
+ok 9 - perfil abre com edição recolhida e exibe a identificação e os indicadores
+  ---
+  duration_ms: 19.3518
+  type: 'test'
+  ...
+# Subtest: perfil de linha soma as medidas configuradas do atleta e distingue zero de ausências
+ok 10 - perfil de linha soma as medidas configuradas do atleta e distingue zero de ausências
+  ---
+  duration_ms: 72.4597
+  type: 'test'
+  ...
+# Subtest: Atletas organiza evolução e estatísticas antes do histórico resumido
+ok 11 - Atletas organiza evolução e estatísticas antes do histórico resumido
+  ---
+  duration_ms: 65.945
+  type: 'test'
+  ...
+# Subtest: gráfico distingue nenhum treino de treinos sem notas e lista critérios configurados
+ok 12 - gráfico distingue nenhum treino de treinos sem notas e lista critérios configurados
+  ---
+  duration_ms: 8.7809
+  type: 'test'
+  ...
+# Subtest: resumo mantém quatro indicadores mesmo sem avaliações
+ok 13 - resumo mantém quatro indicadores mesmo sem avaliações
+  ---
+  duration_ms: 4.9862
+  type: 'test'
+  ...
+# Subtest: resumo diferencia crescimento, estabilidade e dados insuficientes
+ok 14 - resumo diferencia crescimento, estabilidade e dados insuficientes
+  ---
+  duration_ms: 10.1797
+  type: 'test'
+  ...
+# Subtest: uma única avaliação mostra aviso e nota zero na tabela sem inventar evolução
+ok 15 - uma única avaliação mostra aviso e nota zero na tabela sem inventar evolução
+  ---
+  duration_ms: 12.5722
+  type: 'test'
+  ...
+# Subtest: dashboard do treinador usa gráfico compartilhado e distingue equipe sem notas
+ok 16 - dashboard do treinador usa gráfico compartilhado e distingue equipe sem notas
+  ---
+  duration_ms: 30.9944
+  type: 'test'
+  ...
+# Subtest: último treino mostra destaque da sessão e melhor atleta ocupa um card independente
+ok 17 - último treino mostra destaque da sessão e melhor atleta ocupa um card independente
+  ---
+  duration_ms: 86.7763
+  type: 'test'
+  ...
+# Subtest: perfil pessoal do treinador funciona sem equipes e não existe nas configurações da equipe
+ok 18 - perfil pessoal do treinador funciona sem equipes e não existe nas configurações da equipe
+  ---
+  duration_ms: 17.7717
+  type: 'test'
+  ...
+# Subtest: atleta usa a mesma página pessoal, sem vínculo esportivo, e Perfil fica ativo no menu
+ok 19 - atleta usa a mesma página pessoal, sem vínculo esportivo, e Perfil fica ativo no menu
+  ---
+  duration_ms: 23.665
+  type: 'test'
+  ...
+# Subtest: formulários de futsal exibem critérios e estatísticas da função automaticamente
+ok 20 - formulários de futsal exibem critérios e estatísticas da função automaticamente
+  ---
+  duration_ms: 11.1513
+  type: 'test'
+  ...
+# Subtest: configuração exibe somente um dos dois perfis e separa tipos sem pesos
+ok 21 - configuração exibe somente um dos dois perfis e separa tipos sem pesos
+  ---
+  duration_ms: 8.2578
+  type: 'test'
+  ...
+# Subtest: revisão inicia em 5, mantém pendências explícitas e oculta avaliação de ausentes
+ok 22 - revisão inicia em 5, mantém pendências explícitas e oculta avaliação de ausentes
+  ---
+  duration_ms: 17.1587
+  type: 'test'
+  ...
+# Subtest: histórico aberto oferece recolhimento e mantém somente a avaliação individual e o salvamento
+ok 23 - histórico aberto oferece recolhimento e mantém somente a avaliação individual e o salvamento
+  ---
+  duration_ms: 33.2018
+  type: 'test'
+  ...
+# Subtest: destaque recente e melhor atleta consolidado usam históricos separados e isolam equipe
+ok 24 - destaque recente e melhor atleta consolidado usam históricos separados e isolam equipe
+  ---
+  duration_ms: 6.9946
+  type: 'test'
+  ...
+# Subtest: empates usam quantidade de avaliações, presença e ordem estável sem mutar dados
+ok 25 - empates usam quantidade de avaliações, presença e ordem estável sem mutar dados
+  ---
+  duration_ms: 3.5468
+  type: 'test'
+  ...
+# Subtest: notas parciais têm peso por treino; zero é válido, notas inválidas e ausentes não competem
+ok 26 - notas parciais têm peso por treino; zero é válido, notas inválidas e ausentes não competem
+  ---
+  duration_ms: 0.7275
+  type: 'test'
+  ...
+# Subtest: estados vazios e registros inconsistentes não inventam destaque nem quebram resumo
+ok 27 - estados vazios e registros inconsistentes não inventam destaque nem quebram resumo
+  ---
+  duration_ms: 0.4849
+  type: 'test'
+  ...
+# Subtest: gráfico ignora faltas entre avaliações e mantém presença, histórico e nota zero
+ok 28 - gráfico ignora faltas entre avaliações e mantém presença, histórico e nota zero
+  ---
+  duration_ms: 68.0014
+  type: 'test'
+  ...
+# Subtest: faltas não geram pontos mesmo com notas salvas; presença sem avaliação mantém lacuna
+ok 29 - faltas não geram pontos mesmo com notas salvas; presença sem avaliação mantém lacuna
+  ---
+  duration_ms: 1.0292
+  type: 'test'
+  ...
+# Subtest: serialização não inventa notas quando a avaliação ou um critério não existe
+ok 30 - serialização não inventa notas quando a avaliação ou um critério não existe
+  ---
+  duration_ms: 3.0143
+  type: 'test'
+  ...
+# Subtest: resumo preserva zeros, ignora notas ausentes e compara apenas o mesmo critério
+ok 31 - resumo preserva zeros, ignora notas ausentes e compara apenas o mesmo critério
+  ---
+  duration_ms: 2.5112
+  type: 'test'
+  ...
+# Subtest: estados vazio, único, datas iguais e critérios sem comparação não geram tendência
+ok 32 - estados vazio, único, datas iguais e critérios sem comparação não geram tendência
+  ---
+  duration_ms: 57.553
+  type: 'test'
+  ...
+# Subtest: períodos usam datas civis, incluem o limite e isolam equipe e atleta
+ok 33 - períodos usam datas civis, incluem o limite e isolam equipe e atleta
+  ---
+  duration_ms: 1.1795
+  type: 'test'
+  ...
+# Subtest: transformação do gráfico preserva treinos repetidos, zeros, lacunas e nomes especiais
+ok 34 - transformação do gráfico preserva treinos repetidos, zeros, lacunas e nomes especiais
+  ---
+  duration_ms: 1.3319
+  type: 'test'
+  ...
+# Subtest: médias parciais mantêm peso por avaliação e tendências distinguem falta de dados de queda
+ok 35 - médias parciais mantêm peso por avaliação e tendências distinguem falta de dados de queda
+  ---
+  duration_ms: 0.8216
+  type: 'test'
+  ...
+# Subtest: remover critério mantém treinos e remove sua série sem reaproveitar notas de outro critério
+ok 36 - remover critério mantém treinos e remove sua série sem reaproveitar notas de outro critério
+  ---
+  duration_ms: 0.9554
+  type: 'test'
+  ...
+# Subtest: busca ignora acentos, caixa e espaços nas extremidades e preserva a ordem
+ok 37 - busca ignora acentos, caixa e espaços nas extremidades e preserva a ordem
+  ---
+  duration_ms: 7.9737
+  type: 'test'
+  ...
+# Subtest: busca vazia mantém a lista e nenhuma correspondência não altera os atletas
+ok 38 - busca vazia mantém a lista e nenhuma correspondência não altera os atletas
+  ---
+  duration_ms: 1.1133
+  type: 'test'
+  ...
+# Subtest: idade considera aniversário, virada do ano e recém-nascidos
+ok 39 - idade considera aniversário, virada do ano e recém-nascidos
+  ---
+  duration_ms: 5.5519
+  type: 'test'
+  ...
+# Subtest: 29/02 completa aniversário em 01/03 em anos comuns e 29/02 em bissextos
+ok 40 - 29/02 completa aniversário em 01/03 em anos comuns e 29/02 em bissextos
+  ---
+  duration_ms: 0.6003
+  type: 'test'
+  ...
+# Subtest: validação rejeita datas inexistentes, futuras, timestamps e formatos ambíguos
+ok 41 - validação rejeita datas inexistentes, futuras, timestamps e formatos ambíguos
+  ---
+  duration_ms: 167.8234
+  type: 'test'
+  ...
+# Subtest: data civil usa São Paulo; Prisma recebe UTC e o JSON mantém o mesmo dia
+ok 42 - data civil usa São Paulo; Prisma recebe UTC e o JSON mantém o mesmo dia
+  ---
+  duration_ms: 3.8504
+  type: 'test'
+  ...
+# Subtest: média coletiva exclui notas ausentes, preserva zero e mantém peso por registro
+ok 43 - média coletiva exclui notas ausentes, preserva zero e mantém peso por registro
+  ---
+  duration_ms: 72.8634
+  type: 'test'
+  ...
+# Subtest: treinos vazios não inventam notas nem evolução; datas repetidas continuam separadas
+ok 44 - treinos vazios não inventam notas nem evolução; datas repetidas continuam separadas
+  ---
+  duration_ms: 11.9778
+  type: 'test'
+  ...
+# Subtest: gráfico por função preserva a nota final e separa critérios com o mesmo nome
+ok 45 - gráfico por função preserva a nota final e separa critérios com o mesmo nome
+  ---
+  duration_ms: 1.3842
+  type: 'test'
+  ...
+# Subtest: medidas do perfil somam contagens observadas e preservam zero por função
+ok 46 - medidas do perfil somam contagens observadas e preservam zero por função
+  ---
+  duration_ms: 1.8812
+  type: 'test'
+  ...
+# Subtest: perfil profissional conta atletas únicos aprovados somente nas equipes do treinador
+ok 47 - perfil profissional conta atletas únicos aprovados somente nas equipes do treinador
+  ---
+  duration_ms: 1.0128
+  type: 'test'
+  ...
+# Subtest: contratos compartilhados preservam campos omitidos, zero, vínculo e modalidades
+ok 48 - contratos compartilhados preservam campos omitidos, zero, vínculo e modalidades
+  ---
+  duration_ms: 4.0662
+  type: 'test'
+  ...
+# Subtest: média usa as regras salvas e compara apenas avaliações válidas dentro do período
+ok 49 - média usa as regras salvas e compara apenas avaliações válidas dentro do período
+  ---
+  duration_ms: 49.3283
+  type: 'test'
+  ...
+# Subtest: futsal mantém perfis separados e acompanha o mesmo critério após renomeação
+ok 50 - futsal mantém perfis separados e acompanha o mesmo critério após renomeação
+  ---
+  duration_ms: 1.9782
+  type: 'test'
+  ...
+# Subtest: goleiro distingue medidas de perfil de estatísticas com nomes iguais e mantém o histórico
+ok 51 - goleiro distingue medidas de perfil de estatísticas com nomes iguais e mantém o histórico
+  ---
+  duration_ms: 1.7102
+  type: 'test'
+  ...
+# Subtest: outras modalidades preservam critérios e contagens do histórico legado
+ok 52 - outras modalidades preservam critérios e contagens do histórico legado
+  ---
+  duration_ms: 1.2602
+  type: 'test'
+  ...
+# Subtest: último treino usa somente a equipe e a data mais recente, com médias próprias em /10
+ok 53 - último treino usa somente a equipe e a data mais recente, com médias próprias em /10
+  ---
+  duration_ms: 9.3578
+  type: 'test'
+  ...
+# Subtest: último treino distingue ausência de registros e notas de valores zero
+ok 54 - último treino distingue ausência de registros e notas de valores zero
+  ---
+  duration_ms: 0.5959
+  type: 'test'
+  ...
+# Subtest: URLs representam perfis, equipes e registros sem estado temporário
+ok 55 - URLs representam perfis, equipes e registros sem estado temporário
+  ---
+  duration_ms: 5.1626
+  type: 'test'
+  ...
+# Subtest: URLs inválidas, equipes alheias e registros de outra equipe são rejeitados
+ok 56 - URLs inválidas, equipes alheias e registros de outra equipe são rejeitados
+  ---
+  duration_ms: 1.2644
+  type: 'test'
+  ...
+# Subtest: Meu Perfil tem uma única rota, sem equipe ou perfil de usuário na URL
+ok 57 - Meu Perfil tem uma única rota, sem equipe ou perfil de usuário na URL
+  ---
+  duration_ms: 2.0053
+  type: 'test'
+  ...
+# Subtest: registro removido nunca seleciona silenciosamente outra equipe ou outro registro
+ok 58 - registro removido nunca seleciona silenciosamente outra equipe ou outro registro
+  ---
+  duration_ms: 0.7043
+  type: 'test'
+  ...
+# Subtest: weighted score uses every weight and accepts zero, ten and decimal scores
+ok 59 - weighted score uses every weight and accepts zero, ten and decimal scores
+  ---
+  duration_ms: 17.5778
+  type: 'test'
+  ...
+# Subtest: profiles validate sum, duplicate names, missing criteria and nonpositive weights
+ok 60 - profiles validate sum, duplicate names, missing criteria and nonpositive weights
+  ---
+  duration_ms: 2.3218
+  type: 'test'
+  ...
+# Subtest: position-specific defaults do not apply to other sports; configuration stays team-specific
+ok 61 - position-specific defaults do not apply to other sports; configuration stays team-specific
+  ---
+  duration_ms: 1.9593
+  type: 'test'
+  ...
+# Subtest: goalkeeper observations validate consistency and preserve unknown versus zero
+ok 62 - goalkeeper observations validate consistency and preserve unknown versus zero
+  ---
+  duration_ms: 1.0807
+  type: 'test'
+  ...
+# Subtest: ratios avoid zero divisions and aggregate paired observations rather than averages of percentages
+ok 63 - ratios avoid zero divisions and aggregate paired observations rather than averages of percentages
+  ---
+  duration_ms: 1.5964
+  type: 'test'
+  ...
+# Subtest: partial goalkeeper data counts only reported values and complete positive-denominator pairs
+ok 64 - partial goalkeeper data counts only reported values and complete positive-denominator pairs
+  ---
+  duration_ms: 1.0032
+  type: 'test'
+  ...
+# Subtest: weight changes and position changes cannot rewrite evaluation snapshots
+ok 65 - weight changes and position changes cannot rewrite evaluation snapshots
+  ---
+  duration_ms: 0.9534
+  type: 'test'
+  ...
+# Subtest: legacy evaluations keep original scores without invented criteria or ranking eligibility
+ok 66 - legacy evaluations keep original scores without invented criteria or ranking eligibility
+  ---
+  duration_ms: 1.7371
+  type: 'test'
+  ...
+# Subtest: rankings separate roles, enforce minimum and deterministic ties, and ignore invalid records
+ok 67 - rankings separate roles, enforce minimum and deterministic ties, and ignore invalid records
+  ---
+  duration_ms: 39.2073
+  type: 'test'
+  ...
+# Subtest: dashboards and reports use weighted final scores and export historical context
+ok 68 - dashboards and reports use weighted final scores and export historical context
+  ---
+  duration_ms: 34.3926
+  type: 'test'
+  ...
+# Subtest: new evaluations use only qualitative criteria and preserve their IDs and names on edit
+ok 69 - new evaluations use only qualitative criteria and preserve their IDs and names on edit
+  ---
+  duration_ms: 1.257
+  type: 'test'
+  ...
+# Subtest: two independent profiles enforce four criteria per type and stable IDs
+ok 70 - two independent profiles enforce four criteria per type and stable IDs
+  ---
+  duration_ms: 2.1752
+  type: 'test'
+  ...
+# Subtest: quantities accept zero and counts above ten, reject another profile and never affect grade
+ok 71 - quantities accept zero and counts above ten, reject another profile and never affect grade
+  ---
+  duration_ms: 1.1327
+  type: 'test'
+  ...
+# Subtest: old records without a modality snapshot keep the legacy editing contract
+ok 72 - old records without a modality snapshot keep the legacy editing contract
+  ---
+  duration_ms: 7.3257
+  type: 'test'
+  ...
+# Subtest: backend rejects a mismatched position and profile even with valid grade names
+ok 73 - backend rejects a mismatched position and profile even with valid grade names
+  ---
+  duration_ms: 0.7431
+  type: 'test'
+  ...
+# Subtest: Futsal normaliza modalidade e permite somente as quatro posições
+ok 74 - Futsal normaliza modalidade e permite somente as quatro posições
+  ---
+  duration_ms: 8.5459
+  type: 'test'
+  ...
+# Subtest: outras modalidades mantêm texto livre e PATCH parcial preserva posição antiga
+ok 75 - outras modalidades mantêm texto livre e PATCH parcial preserva posição antiga
+  ---
+  duration_ms: 0.6913
+  type: 'test'
+  ...
+# Subtest: desativação remove somente worker e caches do WebKore, sem registrar outro
+ok 76 - desativação remove somente worker e caches do WebKore, sem registrar outro
+  ---
+  duration_ms: 8.0536
+  type: 'test'
+  ...
+# Subtest: worker de transição assume o controle, desregistra e nunca intercepta fetch
+ok 77 - worker de transição assume o controle, desregistra e nunca intercepta fetch
+  ---
+  duration_ms: 33.5799
+  type: 'test'
+  ...
+# Subtest: notas zero, dez, ausência, aliases e PATCH parcial preservam o contrato
+ok 78 - notas zero, dez, ausência, aliases e PATCH parcial preservam o contrato
+  ---
+  duration_ms: 6.4713
+  type: 'test'
+  ...
+# Subtest: exportação CSV escapa aspas e impede fórmulas em nomes controlados pelo usuário
+ok 79 - exportação CSV escapa aspas e impede fórmulas em nomes controlados pelo usuário
+  ---
+  duration_ms: 1.959
+  type: 'test'
+  ...
+# Subtest: produção recusa segredo fraco, CORS ausente ou inseguro e proxy irrestrito
+ok 80 - produção recusa segredo fraco, CORS ausente ou inseguro e proxy irrestrito
+  ---
+  duration_ms: 16.9346
+  type: 'test'
+  ...
+# Subtest: API aplica limites, CORS, headers e erros JSON controlados sem acessar banco
+ok 81 - API aplica limites, CORS, headers e erros JSON controlados sem acessar banco
+  ---
+  duration_ms: 353.3333
+  type: 'test'
+  ...
+# Subtest: falha de rede não autentica, não cadastra conta local e não restaura cache
+ok 82 - falha de rede não autentica, não cadastra conta local e não restaura cache
+  ---
+  duration_ms: 72.6698
+  type: 'test'
+  ...
+# Subtest: sessão exige API, preserva nascimento, persiste apenas token e trata erros HTTP
+ok 83 - sessão exige API, preserva nascimento, persiste apenas token e trata erros HTTP
+  ---
+  duration_ms: 102.0939
+  type: 'test'
+  ...
+# Subtest: resposta antiga com 401 não apaga o token de outra sessão
+ok 84 - resposta antiga com 401 não apaga o token de outra sessão
+  ---
+  duration_ms: 1.1637
+  type: 'test'
+  ...
+# Subtest: sessão incompleta ou cadastro sem nascimento não persistem autenticação
+ok 85 - sessão incompleta ou cadastro sem nascimento não persistem autenticação
+  ---
+  duration_ms: 4.7444
+  type: 'test'
+  ...
+# Subtest: cadastro e login só autenticam após resposta completa, perfil correto e sem cancelamento
+ok 86 - cadastro e login só autenticam após resposta completa, perfil correto e sem cancelamento
+  ---
+  duration_ms: 17.3809
+  type: 'test'
+  ...
+# Subtest: cliente rejeita JSON inválido, respeita cancelamento e não usa cache HTTP
+ok 87 - cliente rejeita JSON inválido, respeita cancelamento e não usa cache HTTP
+  ---
+  duration_ms: 10.5174
+  type: 'test'
+  ...
+# Subtest: transição limpa somente cache da API, preservando token, preferências, base e fila legadas
+ok 88 - transição limpa somente cache da API, preservando token, preferências, base e fila legadas
+  ---
+  duration_ms: 0.8517
+  type: 'test'
+  ...
+# Subtest: evolução da equipe preserva cálculos e escalas, zero, máximos, datas e registros vazios
+ok 89 - evolução da equipe preserva cálculos e escalas, zero, máximos, datas e registros vazios
+  ---
+  duration_ms: 62.391
+  type: 'test'
+  ...
+1..89
+# tests 89
+# suites 0
+# pass 88
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11392.0936

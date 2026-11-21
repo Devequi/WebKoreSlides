@@ -1,0 +1,536 @@
+[
+  {
+    "arquivo": "tests/api-startup.test.js",
+    "linha": 7,
+    "nome": "API explica porta ocupada, encerra com falha e preserva o processo existente",
+    "resultado": "Reprovado"
+  },
+  {
+    "arquivo": "tests/api.test.js",
+    "linha": 11,
+    "nome": "API preserva health, respostas 401 e restrições do perfil atleta sem acessar o banco",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/api.test.js",
+    "linha": 95,
+    "nome": "seed recusa execução sem senha configurada antes de acessar o banco",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/api.test.js",
+    "linha": 105,
+    "nome": "limpeza exige modo teste e fixtures são bloqueadas em produção antes de acessar o banco",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 40,
+    "nome": "elenco sem ID não abre o primeiro atleta e treino individual não mistura outros treinos",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 60,
+    "nome": "lobbies compartilham estrutura ampla, separam criação/entrada e preservam ações por perfil",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 81,
+    "nome": "gráficos, resumo, histórico e critérios usam clique no card sem controles antigos",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 98,
+    "nome": "posição usa select de quatro opções, carrega seleção salva e preserva valor antigo no aviso",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 112,
+    "nome": "perfil abre com edição recolhida e exibe a identificação e os indicadores",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 124,
+    "nome": "perfil de linha soma as medidas configuradas do atleta e distingue zero de ausências",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 155,
+    "nome": "Atletas organiza evolução e estatísticas antes do histórico resumido",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 176,
+    "nome": "gráfico distingue nenhum treino de treinos sem notas e lista critérios configurados",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 185,
+    "nome": "resumo mantém quatro indicadores mesmo sem avaliações",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 192,
+    "nome": "resumo diferencia crescimento, estabilidade e dados insuficientes",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 202,
+    "nome": "uma única avaliação mostra aviso e nota zero na tabela sem inventar evolução",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 210,
+    "nome": "dashboard do treinador usa gráfico compartilhado e distingue equipe sem notas",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 222,
+    "nome": "último treino mostra destaque da sessão e melhor atleta ocupa um card independente",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 261,
+    "nome": "perfil pessoal do treinador funciona sem equipes e não existe nas configurações da equipe",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 276,
+    "nome": "atleta usa a mesma página pessoal, sem vínculo esportivo, e Perfil fica ativo no menu",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 293,
+    "nome": "formulários de futsal exibem critérios e estatísticas da função automaticamente",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 307,
+    "nome": "configuração exibe somente um dos dois perfis e separa tipos sem pesos",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 320,
+    "nome": "revisão inicia em 5, mantém pendências explícitas e oculta avaliação de ausentes",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-components.test.js",
+    "linha": 342,
+    "nome": "histórico aberto oferece recolhimento e mantém somente a avaliação individual e o salvamento",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-highlights.test.js",
+    "linha": 10,
+    "nome": "destaque recente e melhor atleta consolidado usam históricos separados e isolam equipe",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-highlights.test.js",
+    "linha": 27,
+    "nome": "empates usam quantidade de avaliações, presença e ordem estável sem mutar dados",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-highlights.test.js",
+    "linha": 36,
+    "nome": "notas parciais têm peso por treino; zero é válido, notas inválidas e ausentes não competem",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-highlights.test.js",
+    "linha": 47,
+    "nome": "estados vazios e registros inconsistentes não inventam destaque nem quebram resumo",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-performance.test.js",
+    "linha": 9,
+    "nome": "gráfico ignora faltas entre avaliações e mantém presença, histórico e nota zero",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-performance.test.js",
+    "linha": 24,
+    "nome": "faltas não geram pontos mesmo com notas salvas; presença sem avaliação mantém lacuna",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-performance.test.js",
+    "linha": 37,
+    "nome": "serialização não inventa notas quando a avaliação ou um critério não existe",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-performance.test.js",
+    "linha": 43,
+    "nome": "resumo preserva zeros, ignora notas ausentes e compara apenas o mesmo critério",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-performance.test.js",
+    "linha": 57,
+    "nome": "estados vazio, único, datas iguais e critérios sem comparação não geram tendência",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-performance.test.js",
+    "linha": 68,
+    "nome": "períodos usam datas civis, incluem o limite e isolam equipe e atleta",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-performance.test.js",
+    "linha": 77,
+    "nome": "transformação do gráfico preserva treinos repetidos, zeros, lacunas e nomes especiais",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-performance.test.js",
+    "linha": 94,
+    "nome": "médias parciais mantêm peso por avaliação e tendências distinguem falta de dados de queda",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-performance.test.js",
+    "linha": 113,
+    "nome": "remover critério mantém treinos e remove sua série sem reaproveitar notas de outro critério",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-search.test.js",
+    "linha": 12,
+    "nome": "busca ignora acentos, caixa e espaços nas extremidades e preserva a ordem",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/athlete-search.test.js",
+    "linha": 20,
+    "nome": "busca vazia mantém a lista e nenhuma correspondência não altera os atletas",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/birth-date.test.js",
+    "linha": 8,
+    "nome": "idade considera aniversário, virada do ano e recém-nascidos",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/birth-date.test.js",
+    "linha": 20,
+    "nome": "29/02 completa aniversário em 01/03 em anos comuns e 29/02 em bissextos",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/birth-date.test.js",
+    "linha": 29,
+    "nome": "validação rejeita datas inexistentes, futuras, timestamps e formatos ambíguos",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/birth-date.test.js",
+    "linha": 41,
+    "nome": "data civil usa São Paulo; Prisma recebe UTC e o JSON mantém o mesmo dia",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/coach-performance.test.js",
+    "linha": 7,
+    "nome": "média coletiva exclui notas ausentes, preserva zero e mantém peso por registro",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/coach-performance.test.js",
+    "linha": 26,
+    "nome": "treinos vazios não inventam notas nem evolução; datas repetidas continuam separadas",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/coach-performance.test.js",
+    "linha": 40,
+    "nome": "gráfico por função preserva a nota final e separa critérios com o mesmo nome",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/coach-performance.test.js",
+    "linha": 58,
+    "nome": "medidas do perfil somam contagens observadas e preservam zero por função",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/coach-performance.test.js",
+    "linha": 75,
+    "nome": "perfil profissional conta atletas únicos aprovados somente nas equipes do treinador",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/contracts.test.js",
+    "linha": 7,
+    "nome": "contratos compartilhados preservam campos omitidos, zero, vínculo e modalidades",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/individual-evolution.test.js",
+    "linha": 13,
+    "nome": "média usa as regras salvas e compara apenas avaliações válidas dentro do período",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/individual-evolution.test.js",
+    "linha": 35,
+    "nome": "futsal mantém perfis separados e acompanha o mesmo critério após renomeação",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/individual-evolution.test.js",
+    "linha": 70,
+    "nome": "goleiro distingue medidas de perfil de estatísticas com nomes iguais e mantém o histórico",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/individual-evolution.test.js",
+    "linha": 102,
+    "nome": "outras modalidades preservam critérios e contagens do histórico legado",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/last-training.test.js",
+    "linha": 6,
+    "nome": "último treino usa somente a equipe e a data mais recente, com médias próprias em /10",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/last-training.test.js",
+    "linha": 20,
+    "nome": "último treino distingue ausência de registros e notas de valores zero",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/navigation.test.js",
+    "linha": 12,
+    "nome": "URLs representam perfis, equipes e registros sem estado temporário",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/navigation.test.js",
+    "linha": 30,
+    "nome": "URLs inválidas, equipes alheias e registros de outra equipe são rejeitados",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/navigation.test.js",
+    "linha": 48,
+    "nome": "Meu Perfil tem uma única rota, sem equipe ou perfil de usuário na URL",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/navigation.test.js",
+    "linha": 63,
+    "nome": "registro removido nunca seleciona silenciosamente outra equipe ou outro registro",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/position-evaluations.test.js",
+    "linha": 16,
+    "nome": "weighted score uses every weight and accepts zero, ten and decimal scores",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/position-evaluations.test.js",
+    "linha": 23,
+    "nome": "profiles validate sum, duplicate names, missing criteria and nonpositive weights",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/position-evaluations.test.js",
+    "linha": 27,
+    "nome": "position-specific defaults do not apply to other sports; configuration stays team-specific",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/position-evaluations.test.js",
+    "linha": 37,
+    "nome": "goalkeeper observations validate consistency and preserve unknown versus zero",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/position-evaluations.test.js",
+    "linha": 43,
+    "nome": "ratios avoid zero divisions and aggregate paired observations rather than averages of percentages",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/position-evaluations.test.js",
+    "linha": 54,
+    "nome": "partial goalkeeper data counts only reported values and complete positive-denominator pairs",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/position-evaluations.test.js",
+    "linha": 73,
+    "nome": "weight changes and position changes cannot rewrite evaluation snapshots",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/position-evaluations.test.js",
+    "linha": 84,
+    "nome": "legacy evaluations keep original scores without invented criteria or ranking eligibility",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/position-evaluations.test.js",
+    "linha": 92,
+    "nome": "rankings separate roles, enforce minimum and deterministic ties, and ignore invalid records",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/position-evaluations.test.js",
+    "linha": 102,
+    "nome": "dashboards and reports use weighted final scores and export historical context",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/position-evaluations.test.js",
+    "linha": 119,
+    "nome": "new evaluations use only qualitative criteria and preserve their IDs and names on edit",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/position-evaluations.test.js",
+    "linha": 133,
+    "nome": "two independent profiles enforce four criteria per type and stable IDs",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/position-evaluations.test.js",
+    "linha": 151,
+    "nome": "quantities accept zero and counts above ten, reject another profile and never affect grade",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/position-evaluations.test.js",
+    "linha": 160,
+    "nome": "old records without a modality snapshot keep the legacy editing contract",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/position-evaluations.test.js",
+    "linha": 172,
+    "nome": "backend rejects a mismatched position and profile even with valid grade names",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/positions.test.js",
+    "linha": 6,
+    "nome": "Futsal normaliza modalidade e permite somente as quatro posições",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/positions.test.js",
+    "linha": 19,
+    "nome": "outras modalidades mantêm texto livre e PATCH parcial preserva posição antiga",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/pwa-retirement.test.js",
+    "linha": 7,
+    "nome": "desativação remove somente worker e caches do WebKore, sem registrar outro",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/pwa-retirement.test.js",
+    "linha": 25,
+    "nome": "worker de transição assume o controle, desregistra e nunca intercepta fetch",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/ratings.test.js",
+    "linha": 6,
+    "nome": "notas zero, dez, ausência, aliases e PATCH parcial preservam o contrato",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/reports.test.js",
+    "linha": 5,
+    "nome": "exportação CSV escapa aspas e impede fórmulas em nomes controlados pelo usuário",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/security-config.test.js",
+    "linha": 9,
+    "nome": "produção recusa segredo fraco, CORS ausente ou inseguro e proxy irrestrito",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/security-config.test.js",
+    "linha": 36,
+    "nome": "API aplica limites, CORS, headers e erros JSON controlados sem acessar banco",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/session.test.js",
+    "linha": 23,
+    "nome": "falha de rede não autentica, não cadastra conta local e não restaura cache",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/session.test.js",
+    "linha": 36,
+    "nome": "sessão exige API, preserva nascimento, persiste apenas token e trata erros HTTP",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/session.test.js",
+    "linha": 54,
+    "nome": "resposta antiga com 401 não apaga o token de outra sessão",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/session.test.js",
+    "linha": 65,
+    "nome": "sessão incompleta ou cadastro sem nascimento não persistem autenticação",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/session.test.js",
+    "linha": 77,
+    "nome": "cadastro e login só autenticam após resposta completa, perfil correto e sem cancelamento",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/session.test.js",
+    "linha": 92,
+    "nome": "cliente rejeita JSON inválido, respeita cancelamento e não usa cache HTTP",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/session.test.js",
+    "linha": 104,
+    "nome": "transição limpa somente cache da API, preservando token, preferências, base e fila legadas",
+    "resultado": "Aprovado"
+  },
+  {
+    "arquivo": "tests/team-evolution.test.js",
+    "linha": 5,
+    "nome": "evolução da equipe preserva cálculos e escalas, zero, máximos, datas e registros vazios",
+    "resultado": "Aprovado"
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "WebKore": {
+    "@prisma/client": {
+      "manifesto": "^6.0.0",
+      "instalada": "6.19.3"
+    },
+    "@vitejs/plugin-react": {
+      "manifesto": "^5.0.0",
+      "instalada": "5.2.0"
+    },
+    "bcryptjs": {
+      "manifesto": "^2.4.3",
+      "instalada": "2.4.3"
+    },
+    "cors": {
+      "manifesto": "^2.8.5",
+      "instalada": "2.8.6"
+    },
+    "express": {
+      "manifesto": "^4.18.3",
+      "instalada": "4.22.2"
+    },
+    "express-rate-limit": {
+      "manifesto": "^8.7.5",
+      "instalada": "8.7.5"
+    },
+    "helmet": {
+      "manifesto": "^8.3.0",
+      "instalada": "8.3.0"
+    },
+    "jsonwebtoken": {
+      "manifesto": "^9.0.2",
+      "instalada": "9.0.3"
+    },
+    "lucide-react": {
+      "manifesto": "^0.468.0",
+      "instalada": "0.468.0"
+    },
+    "prisma": {
+      "manifesto": "^6.0.0",
+      "instalada": "6.19.3"
+    },
+    "react": {
+      "manifesto": "^19.0.0",
+      "instalada": "19.2.7"
+    },
+    "react-dom": {
+      "manifesto": "^19.0.0",
+      "instalada": "19.2.7"
+    },
+    "recharts": {
+      "manifesto": "^3.0.0",
+      "instalada": "3.8.1"
+    },
+    "vite": {
+      "manifesto": "^7.0.0",
+      "instalada": "7.3.8"
+    },
+    "@playwright/test": {
+      "manifesto": "^1.65.1",
+      "instalada": "1.65.1"
+    }
+  },
+  "WebKoreSlides": {
+    "@fontsource/space-grotesk": {
+      "manifesto": "^5.3.0",
+      "instalada": "5.3.0"
+    },
+    "@vitejs/plugin-react": {
+      "manifesto": "^5.0.0",
+      "instalada": "5.2.0"
+    },
+    "lucide-react": {
+      "manifesto": "^0.468.0",
+      "instalada": "0.468.0"
+    },
+    "motion": {
+      "manifesto": "^12.0.0",
+      "instalada": "12.43.0"
+    },
+    "react": {
+      "manifesto": "^19.0.0",
+      "instalada": "19.3.1"
+    },
+    "react-dom": {
+      "manifesto": "^19.0.0",
+      "instalada": "19.3.1"
+    },
+    "recharts": {
+      "manifesto": "^3.0.0",
+      "instalada": "3.11.0"
+    },
+    "three": {
+      "manifesto": "^0.187.0",
+      "instalada": "0.187.0"
+    },
+    "vite": {
+      "manifesto": "^7.0.0",
+      "instalada": "7.3.8"
+    },
+    "@playwright/test": {
+      "manifesto": "^1.65.1",
+      "instalada": "1.65.1"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+
+> webkore-presentation@1.0.0 test
+> node tests/refinement.mjs
+
+WebKore pronto: http://127.0.0.1:4189
+Funciona sem internet. Ctrl+C encerra o servidor.
+PASS 10 capítulos e todas as etapas nas duas resoluções
+PASS Teclado, botões, retorno de etapa, retorno entre slides e reinício
+PASS Key repeat e navegação rápida não bloqueiam
+PASS Menu dez capítulos, Escape e foco
+PASS API manual, reprodução, pausa e repetição
+PASS Three.js único, fallback por perda de contexto e sem WebGL
+PASS Movimento reduzido pelo sistema e botão
+PASS Fullscreen entrada e saída
+PASS Apresentador em janela separada: notas, prévias e sincronização
+PASS Sem conexão: navegação completa, todas as capturas e CSV
+PASS Tela compacta sem overflow horizontal
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Failed to load resource: net::ERR_INTERNET_DISCONNECTED',
++   'Failed to load resource: net::ERR_INTERNET_DISCONNECTED',
++   'Failed to load resource: net::ERR_INTERNET_DISCONNECTED',
++   'Failed to load resource: net::ERR_INTERNET_DISCONNECTED',
++   'Failed to load resource: net::ERR_INTERNET_DISCONNECTED'
++ ]
+- []
+
+    at file:///C:/Users/felip/Downloads/WebkoreSlides/tests/refinement.mjs:29:111
+    at check (file:///C:/Users/felip/Downloads/WebkoreSlides/tests/refinement.mjs:15:36)
+    at file:///C:/Users/felip/Downloads/WebkoreSlides/tests/refinement.mjs:29:7 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

@@ -1,0 +1,42 @@
+{
+  "data": "2026-11-20",
+  "WebKore": {
+    "nodeCasos": {
+      "executados": 89,
+      "aprovados": 88,
+      "reprovados": 1
+    },
+    "buildOutputCheck": {
+      "exitCode": 0,
+      "escopo": "dist preexistente"
+    },
+    "compilacao": {
+      "exitCode": 0,
+      "log": "webkore-build.txt"
+    },
+    "integracao": {
+      "exitCode": 1,
+      "estagio": "preflight, sem criar banco",
+      "casosExecutados": 0
+    },
+    "totais": {
+      "identificados": 167,
+      "executados": 90,
+      "aprovados": 89,
+      "reprovados": 1
+    },
+    "gitHead": "1de81d0b5b3124e2ec0b65d209ae35ce445430e3",
+    "diffVersionado": 0
+  },
+  "WebKoreSlides": {
+    "compilacaoExitCode": 0,
+    "refinement": {
+      "exitCode": 1,
+      "checksAprovados": 11,
+      "checksReprovados": 1,
+      "escopo": "dist preexistente"
+    },
+    "gitHead": "f64ff7151e0c59be5ddb1d8b67dcd486adfff0a8",
+    "diffVersionado": 0
+  }
+}

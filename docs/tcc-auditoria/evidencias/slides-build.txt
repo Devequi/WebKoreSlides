@@ -1,0 +1,24 @@
+
+> webkore-presentation@1.0.0 build
+> vite build --outDir docs/tcc-auditoria/evidencias/build-slides
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 2429 modules transformed.
+rendering chunks...
+computing gzip size...
+docs/tcc-auditoria/evidencias/build-slides/assets/space-grotesk-latin-600-normal-DjKNqYRj.woff2   13.28 kB
+docs/tcc-auditoria/evidencias/build-slides/assets/space-grotesk-latin-500-normal-lFbtlQH6.woff2   13.31 kB
+docs/tcc-auditoria/evidencias/build-slides/assets/space-grotesk-latin-600-normal-BflQw4A9.woff    16.88 kB
+docs/tcc-auditoria/evidencias/build-slides/assets/space-grotesk-latin-500-normal-CNSSEhBt.woff    16.99 kB
+docs/tcc-auditoria/evidencias/build-slides/index.html                                            102.90 kB │ gzip:  76.25 kB
+docs/tcc-auditoria/evidencias/build-slides/assets/index-G17VUEL1.css                              59.67 kB │ gzip:  12.92 kB
+docs/tcc-auditoria/evidencias/build-slides/assets/charts-CoFKAMqZ.js                              12.02 kB │ gzip:   4.25 kB
+docs/tcc-auditoria/evidencias/build-slides/assets/three-BxnPPpyS.js                              632.34 kB │ gzip: 160.01 kB
+docs/tcc-auditoria/evidencias/build-slides/assets/index-Jd0nMUxT.js                              639.06 kB │ gzip: 257.52 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 23.64s

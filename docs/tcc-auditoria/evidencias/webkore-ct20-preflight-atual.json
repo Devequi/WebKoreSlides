@@ -1,0 +1,220 @@
+{
+  "date": "2026-11-20T21:06:35.956Z",
+  "error": "\nInvalid `prisma.$executeRawUnsafe()` invocation:\n\n\nCan't reach database server at `localhost:3306`\n\nPlease make sure your database server is running at `localhost:3306`.",
+  "browser": "chrome",
+  "isolation": "Preflight interrompido antes de criar um banco de testes.",
+  "cleanup": "Nenhum banco temporário criado.",
+  "dependencyAudit": {
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "packages": []
+  },
+  "results": [
+    {
+      "id": "CT-01",
+      "title": "Cadastro de usuário",
+      "layer": "API + MySQL",
+      "objective": "Cadastrar treinador e atleta com dados válidos.",
+      "preconditions": "Banco isolado vazio para as contas fictícias.",
+      "input": "Nomes CT20, e-mails únicos example.invalid, senha fictícia e nascimento válido.",
+      "steps": "Enviar cadastros; consultar os usuários no MySQL; comparar dados e hash.",
+      "expected": "Contas persistidas com perfis e nascimento corretos, senha com hash e sem hash na resposta."
+    },
+    {
+      "id": "CT-02",
+      "title": "Login automático após cadastro",
+      "layer": "Ponta a ponta",
+      "objective": "Autenticar e redirecionar os dois perfis sem outro login.",
+      "preconditions": "Navegador sem sessão e e-mails novos.",
+      "input": "Cadastro de treinador e atleta pelo formulário real.",
+      "steps": "Preencher cadastro; aceitar consentimento; enviar; verificar URL, token e /auth/me.",
+      "expected": "JWT válido e área inicial correspondente a cada perfil, sem repetir credenciais."
+    },
+    {
+      "id": "CT-03",
+      "title": "Credenciais inválidas",
+      "layer": "Interface + API",
+      "objective": "Impedir login com senha incorreta ou perfil diferente.",
+      "preconditions": "Conta fictícia válida e navegador sem token.",
+      "input": "Senha errada, e-mail inexistente e perfil incompatível.",
+      "steps": "Tentar login; verificar erro e armazenamento; acessar recurso protegido sem token.",
+      "expected": "Login rejeitado, nenhum token persistido e recurso protegido responde 401."
+    },
+    {
+      "id": "CT-04",
+      "title": "Persistência e encerramento da sessão",
+      "layer": "Ponta a ponta + API",
+      "objective": "Restaurar sessão no reload e revogar a sessão no servidor ao sair.",
+      "preconditions": "Conta fictícia autenticada por login real.",
+      "input": "JWT válido, token expirado e token de conta excluída.",
+      "steps": "Recarregar perfil; sair; voltar à URL protegida; conferir rejeição de tokens inválidos.",
+      "expected": "Reload preserva sessão; logout remove token e bloqueia UI. JWT copiado é rejeitado após logout por revogação persistida; expiração e exclusão também bloqueiam o acesso."
+    },
+    {
+      "id": "CT-05",
+      "title": "Perfil pessoal independente",
+      "layer": "Ponta a ponta + API",
+      "objective": "Exibir e editar somente a própria conta sem equipe.",
+      "preconditions": "Treinador e atleta sem equipes; outra conta privada existente.",
+      "input": "Rota #/perfil e alteração do próprio nome.",
+      "steps": "Abrir perfil; verificar menu ativo e ausência de equipe/conta alheia; salvar e recarregar.",
+      "expected": "Perfil correto sem teamId; edição própria persistida; nenhum dado da outra conta exposto."
+    },
+    {
+      "id": "CT-06",
+      "title": "Criação de equipe",
+      "layer": "Ponta a ponta + MySQL",
+      "objective": "Vincular a equipe criada ao treinador autenticado.",
+      "preconditions": "Treinador sem equipes.",
+      "input": "Nome Equipe CT20 e modalidade Futsal.",
+      "steps": "Criar equipe pelo formulário; conferir card, API e proprietário no banco.",
+      "expected": "Equipe real criada com código de acesso e coachId correto."
+    },
+    {
+      "id": "CT-07",
+      "title": "Entrada por código",
+      "layer": "API + MySQL",
+      "objective": "Criar solicitação pendente por código válido.",
+      "preconditions": "Equipe existente e atleta sem vínculo.",
+      "input": "Código válido com espaços e código inexistente.",
+      "steps": "Solicitar entrada; repetir solicitação; consultar vínculo; enviar código inválido.",
+      "expected": "Um único vínculo PENDING; código inválido rejeitado sem novo vínculo."
+    },
+    {
+      "id": "CT-08",
+      "title": "Aprovação e rejeição",
+      "layer": "API + MySQL",
+      "objective": "Aplicar corretamente as duas decisões do treinador.",
+      "preconditions": "Duas solicitações pendentes.",
+      "input": "APPROVED para um atleta e REJECTED para outro.",
+      "steps": "Responder às solicitações; consultar banco e sessões dos atletas.",
+      "expected": "Status persistidos; somente atleta aprovado acessa treinos da equipe."
+    },
+    {
+      "id": "CT-09",
+      "title": "Permissões entre equipes",
+      "layer": "API + MySQL",
+      "objective": "Isolar equipes de dois treinadores.",
+      "preconditions": "Dois treinadores, cada qual com equipe e treino.",
+      "input": "IDs reais da equipe e do treino alheios.",
+      "steps": "Tentar leitura, edição, exclusão e avaliação cruzadas; reler o banco.",
+      "expected": "Todas as tentativas negadas e registros alheios intactos."
+    },
+    {
+      "id": "CT-10",
+      "title": "Saída de equipe",
+      "layer": "API + MySQL",
+      "objective": "Remover vínculo preservando histórico esportivo.",
+      "preconditions": "Atleta aprovado com presença e avaliação salvas.",
+      "input": "DELETE do próprio vínculo.",
+      "steps": "Sair; verificar vínculo, registros e sessão; tentar ler treinos novamente.",
+      "expected": "Vínculo removido, histórico preservado e acesso anterior revogado."
+    },
+    {
+      "id": "CT-11",
+      "title": "Criação de treino",
+      "layer": "API + MySQL",
+      "objective": "Associar treino e participantes à equipe autorizada.",
+      "preconditions": "Treinador e três atletas aprovados.",
+      "input": "Data civil, tipo, descrição e IDs de participantes.",
+      "steps": "Cadastrar treino válido; comparar banco; tentar atleta externo e campos inválidos.",
+      "expected": "Treino e registros persistidos na equipe correta; criação inválida não deixa registros parciais."
+    },
+    {
+      "id": "CT-12",
+      "title": "Registro de presença",
+      "layer": "API + MySQL",
+      "objective": "Persistir presença e ausência sem apagar avaliação histórica.",
+      "preconditions": "Treino com avaliação de um participante.",
+      "input": "Alternâncias true/false e valor inválido.",
+      "steps": "Alterar presença; reler API/banco; verificar avaliação anterior; rejeitar nova nota de ausente.",
+      "expected": "Booleanos persistidos, notas históricas preservadas e avaliações novas de ausente rejeitadas."
+    },
+    {
+      "id": "CT-13",
+      "title": "Nota inicial automática",
+      "layer": "Interface + MySQL",
+      "objective": "Mostrar 5 como rascunho sujeito à revisão, sem gravar automaticamente.",
+      "preconditions": "Treino sem avaliações com perfis Linha e Goleiro.",
+      "input": "Critérios reais configurados na equipe.",
+      "steps": "Abrir treino e cada participante; conferir quatro notas 5, botão desabilitado e banco.",
+      "expected": "Notas iniciais 5 visíveis; nenhuma avaliação no banco antes de revisão e salvamento."
+    },
+    {
+      "id": "CT-14",
+      "title": "Edição e salvamento",
+      "layer": "Ponta a ponta + MySQL",
+      "objective": "Salvar notas, medidas e presença de vários atletas.",
+      "preconditions": "Treino com dois atletas presentes e terceiro a marcar ausente.",
+      "input": "Notas 8 e 6 em um critério, demais 5; Gols=3, Defesas=2; terceiro ausente.",
+      "steps": "Editar e confirmar dois atletas; marcar ausência; salvar; consultar banco; recarregar.",
+      "expected": "Notas e medidas persistidas, médias 5,75 e 5,25, ausência sem nota nova e dados preservados no reload."
+    },
+    {
+      "id": "CT-15",
+      "title": "Expansão e fechamento",
+      "layer": "Ponta a ponta",
+      "objective": "Alternar dois treinos preservando rascunhos e navegação.",
+      "preconditions": "Dois treinos existentes; desktop e mobile.",
+      "input": "Cliques no cabeçalho, Recolher treino e campos internos.",
+      "steps": "Abrir, editar rascunho, fechar/reabrir; abrir outro; testar Voltar/Avançar e mobile.",
+      "expected": "Expansão e recolhimento corretos; campos não fecham painel; rascunho preservado e URL válida."
+    },
+    {
+      "id": "CT-16",
+      "title": "Linha e Goleiro",
+      "layer": "Interface + API",
+      "objective": "Aplicar critérios específicos de cada posição.",
+      "preconditions": "Equipe com perfis configurados e participantes Ala/Goleiro.",
+      "input": "Critérios personalizados distintos por perfil.",
+      "steps": "Configurar critérios; abrir cada participante; tentar usar critério do outro perfil.",
+      "expected": "Cada atleta recebe somente seus critérios; API rejeita critério incompatível sem gravar."
+    },
+    {
+      "id": "CT-17",
+      "title": "Quantitativos opcionais",
+      "layer": "Unitário + API",
+      "objective": "Distinguir ausência de dados, zero e denominador inválido.",
+      "preconditions": "Goleiro com estatísticas inicialmente não informadas.",
+      "input": "Campos omitidos, null, zero, pares incompletos e valores válidos.",
+      "steps": "Calcular indicadores; enviar PATCH parcial; reler estatísticas; limpar campo.",
+      "expected": "Sem porcentagens inventadas: dados ausentes ou denominador zero produzem null; zero observado é preservado."
+    },
+    {
+      "id": "CT-18",
+      "title": "Médias e desempenho",
+      "layer": "Unitário + interface + API",
+      "objective": "Conferir fórmulas contra resultados numéricos conhecidos.",
+      "preconditions": "Dois treinos com notas e presenças controladas.",
+      "input": "Notas 6, 8 e 10; três presenças em seis registros; medidas 2 e 3.",
+      "steps": "Salvar registros; calcular médias coletivas e ponderadas; conferir indicadores exibidos.",
+      "expected": "Média coletiva 8, presença 50%, soma observada 5 e ponderação histórica preservada."
+    },
+    {
+      "id": "CT-19",
+      "title": "Proteção de rotas e IDs",
+      "layer": "Interface + API + MySQL",
+      "objective": "Bloquear acesso anônimo, escalada de perfil e manipulação de IDs.",
+      "preconditions": "Atleta aprovado, atleta pendente, equipe alheia e conta protegida.",
+      "input": "Sem token, token adulterado, IDs alheios, role/id no PATCH /auth/me.",
+      "steps": "Tentar consultas e mutações proibidas; abrir URL administrativa como atleta; conferir banco.",
+      "expected": "401/403/404 conforme contrato, UI bloqueada e identidades/recursos intactos."
+    },
+    {
+      "id": "CT-20",
+      "title": "Navegação e responsividade",
+      "layer": "Ponta a ponta",
+      "objective": "Garantir páginas acessíveis e sem overflow em quatro resoluções.",
+      "preconditions": "Equipe com dados, treinador e atleta autenticáveis.",
+      "input": "360×800, 768×1024, 1366×900 e 1920×1080.",
+      "steps": "Navegar equipe, perfil, elenco e treino; recarregar; testar menu móvel; medir cards e página.",
+      "expected": "Sem erro de JavaScript, overflow horizontal ou textos de cards cortados; menu e destinos utilizáveis."
+    }
+  ]
+}

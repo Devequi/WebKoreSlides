@@ -1,0 +1,91 @@
+[
+  {
+    "execucao": "webkore_ct20_1ac57331ed124ee3b19441068a1e08bd",
+    "dataUTC": "2026-11-19T16:01:03.870Z",
+    "estados": {
+      "passed": 20
+    },
+    "limpeza": "Banco temporário removido e ausência confirmada no MySQL. Banco original não consultado nem alterado."
+  },
+  {
+    "execucao": "webkore_ct20_2cee1ec057f44c9d839cae23b990710b",
+    "dataUTC": "2026-11-19T16:50:29.375Z",
+    "estados": {
+      "ausente": 20
+    },
+    "limpeza": "Banco temporário removido e ausência confirmada no MySQL. Banco original não consultado nem alterado."
+  },
+  {
+    "execucao": "webkore_ct20_3f0b8b8b4f6a4c0b8651bb388457584d",
+    "dataUTC": "2026-11-19T16:55:21.802Z",
+    "estados": {
+      "ausente": 20
+    },
+    "limpeza": "Banco temporário removido e ausência confirmada no MySQL. Banco original não consultado nem alterado."
+  },
+  {
+    "execucao": "webkore_ct20_463da257b0654839870ce85e67a96fa7",
+    "dataUTC": "2026-11-19T15:57:11.441Z",
+    "estados": {
+      "passed": 20
+    },
+    "limpeza": "Banco temporário removido e ausência confirmada no MySQL. Banco original não consultado nem alterado."
+  },
+  {
+    "execucao": "webkore_ct20_58c4de1c164849d1904f610d14191c06",
+    "dataUTC": "2026-11-19T17:00:21.974Z",
+    "estados": {
+      "ausente": 20
+    },
+    "limpeza": "Banco temporário removido e ausência confirmada no MySQL. Banco original não consultado nem alterado."
+  },
+  {
+    "execucao": "webkore_ct20_804e0f34ff2d460ab48f149f3dc876db",
+    "dataUTC": "2026-11-19T01:01:35.023Z",
+    "estados": {
+      "passed": 20
+    },
+    "limpeza": "Banco temporário removido e ausência confirmada no MySQL. Banco original não consultado nem alterado."
+  },
+  {
+    "execucao": "webkore_ct20_8b30e9949a80464c9905eb60983143fd",
+    "dataUTC": "2026-11-19T16:56:30.667Z",
+    "estados": {
+      "passed": 20
+    },
+    "limpeza": "Banco temporário removido e ausência confirmada no MySQL. Banco original não consultado nem alterado."
+  },
+  {
+    "execucao": "webkore_ct20_a16da0f2aa4448e88baeaa6476a8c61f",
+    "dataUTC": "2026-11-19T00:33:29.751Z",
+    "estados": {
+      "passed": 20
+    },
+    "limpeza": "Banco temporário removido e ausência confirmada no MySQL. Banco original não consultado nem alterado."
+  },
+  {
+    "execucao": "webkore_ct20_c745981008a14108a737265d1c31d37b",
+    "dataUTC": "2026-11-19T16:49:02.555Z",
+    "estados": {
+      "ausente": 20
+    },
+    "limpeza": "Banco temporário removido e ausência confirmada no MySQL. Banco original não consultado nem alterado."
+  },
+  {
+    "execucao": "webkore_ct20_e23225bb57754bbfbf8a29ea17975556",
+    "dataUTC": "2026-11-19T00:57:02.330Z",
+    "estados": {
+      "passed": 19,
+      "failed": 1
+    },
+    "limpeza": "Banco temporário removido e ausência confirmada no MySQL. Banco original não consultado nem alterado."
+  },
+  {
+    "execucao": "webkore_ct20_e245a68542fa40b084776d9f52634248",
+    "dataUTC": "2026-11-19T16:46:40.280Z",
+    "estados": {
+      "ausente": 20
+    },
+    "limpeza": "Banco temporário removido e ausência confirmada no MySQL. Banco original não consultado nem alterado."
+  }
+]

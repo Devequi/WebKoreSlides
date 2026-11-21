@@ -1,0 +1,1362 @@
+{
+  "WebKore": [
+    {
+      "arquivo": "Documentação/Viabilidades/viabilidade.md",
+      "bytes": 3926,
+      "sha256": "f72d91e9bcf0fccb1ef631f1b0bb07a71aa72771079c0ee859df876d2b7624fa",
+      "linhas": 50
+    },
+    {
+      "arquivo": "Documentação/analise-mercado/Pestel.md",
+      "bytes": 4487,
+      "sha256": "38bf01c1a1a0aed54c33dae8603a3bf50332d586979bc30b785b016a8b1c8f05",
+      "linhas": 78
+    },
+    {
+      "arquivo": "Documentação/analise-mercado/Swot.md",
+      "bytes": 7996,
+      "sha256": "e98df1f24119c126b0cfdef98d176f1e7139fa969719fb9aba2445a4d67c7e61",
+      "linhas": 115
+    },
+    {
+      "arquivo": "Documentação/engenharia/Escopo.md",
+      "bytes": 11013,
+      "sha256": "0f5502cb96c2555342360aced9fb2ad61adee5c6e61e8ba7b899d5c78741c916",
+      "linhas": 379
+    },
+    {
+      "arquivo": "Documentação/engenharia/cenarios-riscos.md",
+      "bytes": 3582,
+      "sha256": "ec208be4b5b077dd2eef2378ca0130d01c988764a30c807cd76350b25a9e07a6",
+      "linhas": 32
+    },
+    {
+      "arquivo": "Documentação/engenharia/requisitos.md",
+      "bytes": 10397,
+      "sha256": "686edb66eb91bff50736c6a9f0948bf57fc009e2f7c1ec376691d40065a80eb3",
+      "linhas": 84
+    },
+    {
+      "arquivo": "Documentação/testes-ct20.md",
+      "bytes": 23003,
+      "sha256": "105b5edd9c2eae2e1ec778920ef3afcd6d9f81e2c1ad672edb41ce52e459bc11",
+      "linhas": 399
+    },
+    {
+      "arquivo": "README.md",
+      "bytes": 2223,
+      "sha256": "6b94703c3ff47b6359b8c9c3677715e4a88642429580a18d72af93c522203473",
+      "linhas": 41
+    },
+    {
+      "arquivo": "index.html",
+      "bytes": 580,
+      "sha256": "24bf439981a225a8e5b972edee36b4e8a24b3ac7e70be70eb1b6e9d73f6a6c7e",
+      "linhas": 18
+    },
+    {
+      "arquivo": "ordem.txt",
+      "bytes": 953,
+      "sha256": "cda55902340963e3c32fc4f593d8a6aa9ce5cf6cb33c011f7eac404e06daf1b3",
+      "linhas": 16
+    },
+    {
+      "arquivo": "package-lock.json",
+      "bytes": 131150,
+      "sha256": "c14dd9dec2d61f70a43a0a64091ec5af7a43c42d1cec060073e41c93f6168de5",
+      "linhas": 3575
+    },
+    {
+      "arquivo": "package.json",
+      "bytes": 1474,
+      "sha256": "d2ac27a5c59e1b27c411ce9ec714225fc99633bfc6f19cc5b61b21ed10a5ecb9",
+      "linhas": 51
+    },
+    {
+      "arquivo": "prisma.config.js",
+      "bytes": 231,
+      "sha256": "7c441fa18726a50ddd26e4a586db3deb7e49aae1dfbed726196cb0b0b16c0e13",
+      "linhas": 7
+    },
+    {
+      "arquivo": "prisma/migrations/20260915182606_init/migration.sql",
+      "bytes": 4319,
+      "sha256": "141561b1012459aba49dac79667fb1f86e2d3c953b5f98af0d58b1910beac5a5",
+      "linhas": 113
+    },
+    {
+      "arquivo": "prisma/migrations/20260915190000_birthdate_and_team_criteria/migration.sql",
+      "bytes": 193,
+      "sha256": "be2bc78acc88ff633294e368fcf3b1edd1dd1ed21821daee5d6cdf4e809f82a7",
+      "linhas": 5
+    },
+    {
+      "arquivo": "prisma/migrations/20260922010000_remove_birth_date/migration.sql",
+      "bytes": 44,
+      "sha256": "d197eb76e5956e7cf85e2e88469720e74d46a2731a5d8bc100422bd5a22ff561",
+      "linhas": 1
+    },
+    {
+      "arquivo": "prisma/migrations/20261016010000_restore_birth_date/migration.sql",
+      "bytes": 613,
+      "sha256": "d76f73404ac6166e9acfe543bdb56b0f1f870395c7602d5390ec92bae8c683d9",
+      "linhas": 11
+    },
+    {
+      "arquivo": "prisma/migrations/20261107010000_position_evaluations/migration.sql",
+      "bytes": 3059,
+      "sha256": "fd218f18fb15e27ea17701e554f21372a8894e1ad571eab1c87b6273f454f4aa",
+      "linhas": 79
+    },
+    {
+      "arquivo": "prisma/migrations/20261107020000_two_evaluation_profiles/migration.sql",
+      "bytes": 1278,
+      "sha256": "3d04bec43367c0d03406363eece97ddaf440eaca02d1182cc52507e17a2ced7e",
+      "linhas": 21
+    },
+    {
+      "arquivo": "prisma/migrations/20261107030000_archive_profile_criteria/migration.sql",
+      "bytes": 367,
+      "sha256": "d585564176aae8faf818e7279208b8d521f29f7ae1bd151f33a1d3cc5628faef",
+      "linhas": 4
+    },
+    {
+      "arquivo": "prisma/migrations/20261118010000_revocable_sessions/migration.sql",
+      "bytes": 666,
+      "sha256": "1eec387a8e0bd06a4be7ef8e0229b214a8405e01445ee5d870e303bf7cda4dc9",
+      "linhas": 15
+    },
+    {
+      "arquivo": "prisma/migrations/migration_lock.toml",
+      "bytes": 123,
+      "sha256": "2af88c61808da511e8e7c9473df57bfbd81684b7f0f72309a9d2bdbf8aaf2dbb",
+      "linhas": 3
+    },
+    {
+      "arquivo": "prisma/schema.prisma",
+      "bytes": 5723,
+      "sha256": "56fc82f53d5fe0c8c4f1ad933f2a5be8d02ef0fc1d38999050bce87ff50e1889",
+      "linhas": 201
+    },
+    {
+      "arquivo": "prisma/seed-100-trainings.js",
+      "bytes": 5161,
+      "sha256": "1b5e6a9a0f4dc860e55adcbb7b81c2c58e73e6af11fc6909b1484c4975dd5b55",
+      "linhas": 63
+    },
+    {
+      "arquivo": "prisma/seed-athlete-history.js",
+      "bytes": 4277,
+      "sha256": "049b98014204fd3ee13b26273c6c51a43037d0935e74aae5feb820913516181f",
+      "linhas": 69
+    },
+    {
+      "arquivo": "prisma/seed-coach-squad.js",
+      "bytes": 7867,
+      "sha256": "f34892ebb6684ae2129fdfcca4c3bbbdb7c6f9141f190006dace14fb0106c35d",
+      "linhas": 106
+    },
+    {
+      "arquivo": "prisma/seed-professor-demo.js",
+      "bytes": 9328,
+      "sha256": "dd2bf755792f859d0c1af389ee6decde9e83b84c75b26b64765d238a6f0df72c",
+      "linhas": 121
+    },
+    {
+      "arquivo": "prisma/seed.js",
+      "bytes": 6104,
+      "sha256": "429f879a9c0468b584ff39c95b935303f65e2962109c52fe666584a6ee4c39ab",
+      "linhas": 142
+    },
+    {
+      "arquivo": "public/sw.js",
+      "bytes": 855,
+      "sha256": "80eb3c4f6d6c5a404483f1283e69746b5dd28987f5d0c7306e287fb8a2da48bf",
+      "linhas": 13
+    },
+    {
+      "arquivo": "qa/ct20/catalogue.mjs",
+      "bytes": 8284,
+      "sha256": "c4860f5d5fe9bbba9908b77f4ec3602a9dda0e1fe3b119e07c2bf6fdde3a4a29",
+      "linhas": 26
+    },
+    {
+      "arquivo": "qa/ct20/harness.mjs",
+      "bytes": 5543,
+      "sha256": "d3d83e1d8a6e36dc939127c0aa2a57085afe75ae90aec25ce399eeb62ecf8eed",
+      "linhas": 102
+    },
+    {
+      "arquivo": "qa/ct20/playwright.config.mjs",
+      "bytes": 686,
+      "sha256": "5552a71cfbab7ec5c9a61d8012f5a4369b8748cea6eac9464d61be6e91dbf774",
+      "linhas": 12
+    },
+    {
+      "arquivo": "qa/ct20/report.mjs",
+      "bytes": 6825,
+      "sha256": "d423b38b3dc3e9e3cf08829e6c444c49c0a744e563166d23ed9d3c49e4c71148",
+      "linhas": 67
+    },
+    {
+      "arquivo": "qa/ct20/run.mjs",
+      "bytes": 7477,
+      "sha256": "b2160cc83f34e7bea733e93820e6156377e71024bbcb4ddd9a4b1217dde24a45",
+      "linhas": 125
+    },
+    {
+      "arquivo": "qa/ct20/security-check.mjs",
+      "bytes": 10429,
+      "sha256": "c4e068aa821b9dd45480080dd834dbbf39c6c832da730b6b0de2e1fa2463545c",
+      "linhas": 146
+    },
+    {
+      "arquivo": "qa/ct20/security-ui.cases.mjs",
+      "bytes": 2512,
+      "sha256": "a599ec577e93dcbeb176fcbe8220e62e4e147ed5206a8cd19ac2ba9901df0583",
+      "linhas": 44
+    },
+    {
+      "arquivo": "qa/ct20/security-ui.config.mjs",
+      "bytes": 222,
+      "sha256": "3d1173aa02b53f57ed72d38b2a73829ade9c468a5827dd5ae793ea64e12aed0f",
+      "linhas": 3
+    },
+    {
+      "arquivo": "qa/ct20/webkore.cases.mjs",
+      "bytes": 32728,
+      "sha256": "d1426dd3f6ff194686ba8cf592809d94aa6d71f8b8698927e27c28aa94a617bb",
+      "linhas": 428
+    },
+    {
+      "arquivo": "server/src/aplicativo.js",
+      "bytes": 2538,
+      "sha256": "f0002949ece6448284a1f6862f32343f3c91434bf0858553c8e0d42b43668db0",
+      "linhas": 55
+    },
+    {
+      "arquivo": "server/src/intermediario/autenticacao.js",
+      "bytes": 1649,
+      "sha256": "f5bf5354db895e0bda70b77deafb3e68cf6cc99892be9791db6a25dcb9a67717",
+      "linhas": 35
+    },
+    {
+      "arquivo": "server/src/lib/acesso.js",
+      "bytes": 1717,
+      "sha256": "a12eb60d01e97884a93b96687e48b98e72876ff7a8cfbc60f6e3c0f6b37d7c28",
+      "linhas": 28
+    },
+    {
+      "arquivo": "server/src/lib/avaliacoes.js",
+      "bytes": 3919,
+      "sha256": "c256ab8cb6cbccb498e5233c4e5d136df2b7dcece4b07a728d8d5792051a4791",
+      "linhas": 55
+    },
+    {
+      "arquivo": "server/src/lib/environment.js",
+      "bytes": 785,
+      "sha256": "febfbcbfbca1b196e8d5dc3e875a507b184539390f504faea611f6655c9c5348",
+      "linhas": 20
+    },
+    {
+      "arquivo": "server/src/lib/metricas.js",
+      "bytes": 359,
+      "sha256": "b47299e8fb485de579c7ed06a6008f60be14335a237ba681e8943c216727b5e0",
+      "linhas": 6
+    },
+    {
+      "arquivo": "server/src/lib/prisma.js",
+      "bytes": 90,
+      "sha256": "420319b87f90722840ddb3de2ddcceea63e89619cc6692090038199368a03bf8",
+      "linhas": 3
+    },
+    {
+      "arquivo": "server/src/lib/security.js",
+      "bytes": 2432,
+      "sha256": "58c5b86de55abc5d3da0e57d139d8cf0ce0cadf6b0b1463dd4a936861e35a0fd",
+      "linhas": 53
+    },
+    {
+      "arquivo": "server/src/lib/serializadores.js",
+      "bytes": 5530,
+      "sha256": "9c80e2400ec7931e5f25e4c94730815453a7870be572409bb466ca148a017607",
+      "linhas": 142
+    },
+    {
+      "arquivo": "server/src/lib/sessions.js",
+      "bytes": 1192,
+      "sha256": "70728832627fe68ddc58ec6a89277a0e983cadc9f48a6d05f13bc5520580977b",
+      "linhas": 25
+    },
+    {
+      "arquivo": "server/src/lib/validacao.js",
+      "bytes": 4371,
+      "sha256": "9b6f06c90ff3dea9087c208dea151eaad761660b23f87b6e032315e5cfbd29fa",
+      "linhas": 93
+    },
+    {
+      "arquivo": "server/src/rotas/autenticacao.rotas.js",
+      "bytes": 9171,
+      "sha256": "83b43ea3dccedc74cb3b6a6a27da310011d38264457dbc3f9af3ed81946e1923",
+      "linhas": 259
+    },
+    {
+      "arquivo": "server/src/rotas/times.rotas.js",
+      "bytes": 16053,
+      "sha256": "4bf9f0e3b9c0c04024ad1dd4e1c866260b73f90415a92e8aec73ca767d3af537",
+      "linhas": 407
+    },
+    {
+      "arquivo": "server/src/rotas/treinamentos.rotas.js",
+      "bytes": 12626,
+      "sha256": "4589d22c1b56e292be1439af927284f8e03c68c1dd3afad648d641bca6e01b5c",
+      "linhas": 221
+    },
+    {
+      "arquivo": "shared/birthDate.js",
+      "bytes": 1576,
+      "sha256": "9c938935159712ad0d35c23e7bd67b24aa3b641251aefcd272e527823f774529",
+      "linhas": 33
+    },
+    {
+      "arquivo": "shared/contracts.js",
+      "bytes": 1012,
+      "sha256": "5371dbadab5dd5ec1f5141eca30d1ec42a08759b00968b0a6f48219da527181d",
+      "linhas": 25
+    },
+    {
+      "arquivo": "shared/criteria.js",
+      "bytes": 4206,
+      "sha256": "a3e990345575557bab85a9a3dcaebb598148d551a696a2dc0dcd3e649b07667d",
+      "linhas": 75
+    },
+    {
+      "arquivo": "shared/evaluations.js",
+      "bytes": 11869,
+      "sha256": "103cb3012e70ff22846f647176235aca75b202e3fa7303c0ebfd3df4e612d588",
+      "linhas": 155
+    },
+    {
+      "arquivo": "shared/positions.js",
+      "bytes": 526,
+      "sha256": "08f62c351eff41f42a9708f1042504536a5ca56f63432383945f41025cd36a9b",
+      "linhas": 16
+    },
+    {
+      "arquivo": "src/App.jsx",
+      "bytes": 11790,
+      "sha256": "5d76d49042af49fd16b2c613679c4cda00e7a90652ad5de01282e2a22f980241",
+      "linhas": 220
+    },
+    {
+      "arquivo": "src/componentes/ErrorFallback.jsx",
+      "bytes": 911,
+      "sha256": "2cd1d180339e63f698e3dc2f213f9591af4b8d954389b78b2f2e8fbc5e9cbc96",
+      "linhas": 24
+    },
+    {
+      "arquivo": "src/componentes/charts/DashboardAtleta.jsx",
+      "bytes": 6898,
+      "sha256": "e50d2bc292957f29618e8f3435a2c49557386e332916040f781821fd41fe5f6f",
+      "linhas": 98
+    },
+    {
+      "arquivo": "src/componentes/charts/EvolutionPlot.jsx",
+      "bytes": 3270,
+      "sha256": "861669a9ca7bb99a58929628420dd2b1cdb2523ff82228df711b0271e55ccb2d",
+      "linhas": 54
+    },
+    {
+      "arquivo": "src/componentes/charts/GraficoEvolucao.jsx",
+      "bytes": 5397,
+      "sha256": "0401823bf5c42375fd211f81d4448768cffd1fdaaee1c52a0d1cc0a7709f706f",
+      "linhas": 74
+    },
+    {
+      "arquivo": "src/componentes/charts/GraficoEvolucaoEquipe.jsx",
+      "bytes": 801,
+      "sha256": "ac98f38c2898b985e5786a62799ec44700a9ec837ba66363e485c0c0f06a9672",
+      "linhas": 14
+    },
+    {
+      "arquivo": "src/componentes/charts/HistoricoTreinos.jsx",
+      "bytes": 5836,
+      "sha256": "584861cfbfc89b2099926177cf5a32e24010174e45c8eb100d634b784c13c170",
+      "linhas": 58
+    },
+    {
+      "arquivo": "src/componentes/charts/chartAppearance.jsx",
+      "bytes": 1205,
+      "sha256": "6a643d7d2e8a9c3052410af8abec8083fe399c89ebeca5148be6300d04749ffd",
+      "linhas": 23
+    },
+    {
+      "arquivo": "src/componentes/layout/AplicativoShell.jsx",
+      "bytes": 3267,
+      "sha256": "8f688b0e53d7abadf0c3ed0df3a11566a2dbf86a1d615579b4bb361c5d3213c3",
+      "linhas": 83
+    },
+    {
+      "arquivo": "src/componentes/layout/CabecalhoPublico.jsx",
+      "bytes": 498,
+      "sha256": "4b9d10ae5e74d7008eafa828ae2f252c644c2a3d2d42b8bd69092dcc105d6183",
+      "linhas": 16
+    },
+    {
+      "arquivo": "src/componentes/layout/NavegacaoMobile.jsx",
+      "bytes": 3078,
+      "sha256": "953da2f4d08b9c6c60b102bd10bf56e40bc2e4e37e855842bcbe2022c5ca7bd1",
+      "linhas": 71
+    },
+    {
+      "arquivo": "src/componentes/ui/AvaliacaoPosicao.jsx",
+      "bytes": 12452,
+      "sha256": "16395865c69bd1f82c5646681968a70d1ff92ce5fcbfcc9765407bc325ac7fb8",
+      "linhas": 159
+    },
+    {
+      "arquivo": "src/componentes/ui/Avatar.jsx",
+      "bytes": 302,
+      "sha256": "d63d3af6a58fb1915118efd6f2e2fd7d791106ed2b5864492860984e71f280b6",
+      "linhas": 15
+    },
+    {
+      "arquivo": "src/componentes/ui/Botao.jsx",
+      "bytes": 291,
+      "sha256": "7d138a2514f933dff7aa7c51fe1f836960944dcc6990390f731985f25b32b53a",
+      "linhas": 8
+    },
+    {
+      "arquivo": "src/componentes/ui/CampoNascimento.jsx",
+      "bytes": 669,
+      "sha256": "1218be986cfa4a05a0c2eec857f208280a54b3f0909f84261d12d9933028da15",
+      "linhas": 23
+    },
+    {
+      "arquivo": "src/componentes/ui/CampoPosicao.jsx",
+      "bytes": 1179,
+      "sha256": "e41d8c9b1718005efb257eb4b8ab99fda543b82fae902e0fec894fd878c6dc61",
+      "linhas": 27
+    },
+    {
+      "arquivo": "src/componentes/ui/CardGrid.jsx",
+      "bytes": 483,
+      "sha256": "2fca744f1a5aa1e4f3c6282cf0c807a45b01b853f4fadda9cb1680b20a8281ec",
+      "linhas": 11
+    },
+    {
+      "arquivo": "src/componentes/ui/CartaoKpi.jsx",
+      "bytes": 347,
+      "sha256": "30bc960b6d14dccd2712712abd4ab2b7d67b8d43e891aa8907bb504f071fde2f",
+      "linhas": 12
+    },
+    {
+      "arquivo": "src/componentes/ui/Confirmacao.jsx",
+      "bytes": 2100,
+      "sha256": "e95d5eaaca94c791fe1fc1be67ef9f815f71910243f352006525b5d7d6e28f1d",
+      "linhas": 53
+    },
+    {
+      "arquivo": "src/componentes/ui/EstadoVazio.jsx",
+      "bytes": 183,
+      "sha256": "ed5aa6b2aebcddbfe274909be0a3b8c1fabc39a7bc5bdc9e8bf9c9e53e23eaf3",
+      "linhas": 9
+    },
+    {
+      "arquivo": "src/componentes/ui/PainelRetratil.jsx",
+      "bytes": 1830,
+      "sha256": "729e83113cca102feb244d067ce54f07455638a9a4f091b10ce1157f11f2f237",
+      "linhas": 36
+    },
+    {
+      "arquivo": "src/componentes/ui/ResumoDesempenho.jsx",
+      "bytes": 2173,
+      "sha256": "54779d07520cc92cfe8649d033fe4c483a4fe2dd2e5170f282af03f62a0eaae8",
+      "linhas": 21
+    },
+    {
+      "arquivo": "src/componentes/ui/RevisaoTreino.jsx",
+      "bytes": 10931,
+      "sha256": "7b3895362c3e946ffda4b227055a9723d9df20442748622096d581eb65444cfb",
+      "linhas": 125
+    },
+    {
+      "arquivo": "src/hooks/useTodayDate.js",
+      "bytes": 712,
+      "sha256": "9b7fbb696700e173594135803d06c531b83520aee115f66714e0ef020c7307f2",
+      "linhas": 19
+    },
+    {
+      "arquivo": "src/hooks/useWebKoreData.js",
+      "bytes": 8430,
+      "sha256": "1c1409e300206224226d18b5a66631f965a82137992a2c3eca3ff286dd4f29f8",
+      "linhas": 196
+    },
+    {
+      "arquivo": "src/paginas/MeuPerfil.jsx",
+      "bytes": 6924,
+      "sha256": "8a50e5de9313a6429eb2723dbf74da08f193e14decd4279cc6f9a4f501d3194a",
+      "linhas": 104
+    },
+    {
+      "arquivo": "src/paginas/PaginaLogin.jsx",
+      "bytes": 8427,
+      "sha256": "d18b37f27d43c1803f71c32e7e856dc84916579c66f04be82a50ef800c7ae2f5",
+      "linhas": 161
+    },
+    {
+      "arquivo": "src/paginas/atleta/Lobby.jsx",
+      "bytes": 4221,
+      "sha256": "4898b62446889188735c014b9ce691e2c841dc02ca85a24c98a047f8074f0a91",
+      "linhas": 122
+    },
+    {
+      "arquivo": "src/paginas/atleta/PainelAtleta.jsx",
+      "bytes": 2792,
+      "sha256": "d32df704bd7e2c4b857223f36932b47bc1dd94268497df5a9b9bc00ffef7e5cc",
+      "linhas": 35
+    },
+    {
+      "arquivo": "src/paginas/atleta/PesquisaTime.jsx",
+      "bytes": 4155,
+      "sha256": "65c376a83a2220ea37e19f46009ac3b40d5170530dadc6212cbbb2ac132f007f",
+      "linhas": 130
+    },
+    {
+      "arquivo": "src/paginas/treinador/AtletasTreinador.jsx",
+      "bytes": 12113,
+      "sha256": "d76c2b13efad91f450c68089cc44ffd4bc7308c2f1b17ca21caaea4e55eabe08",
+      "linhas": 247
+    },
+    {
+      "arquivo": "src/paginas/treinador/ConfigsTreinador.jsx",
+      "bytes": 12238,
+      "sha256": "aa59446a27ef3a55f2fd2fce113228d71359376b50da74dc0103434d66835cdb",
+      "linhas": 394
+    },
+    {
+      "arquivo": "src/paginas/treinador/LobbyTreinador.jsx",
+      "bytes": 7399,
+      "sha256": "3405a1b37fd84dfb5bc44707741b0eb694336444430d423066d86f8e0b54930a",
+      "linhas": 228
+    },
+    {
+      "arquivo": "src/paginas/treinador/PrincipalTreinador.jsx",
+      "bytes": 8668,
+      "sha256": "87024cf3506fe362322213a68aa8ad99cf7982163ccfe5f79abaaf8f36fe1994",
+      "linhas": 146
+    },
+    {
+      "arquivo": "src/paginas/treinador/RankingMedias.jsx",
+      "bytes": 3351,
+      "sha256": "d6a46924f8e74e12a18f3cf911468ea51c70e8871a26a4da95a934cee4c0b4ab",
+      "linhas": 64
+    },
+    {
+      "arquivo": "src/paginas/treinador/SolicitacoesTreinador.jsx",
+      "bytes": 3048,
+      "sha256": "336a7a1a435f58f6f0b6b22f0a3882b6785b213d31d49c2b229a8855012f1deb",
+      "linhas": 99
+    },
+    {
+      "arquivo": "src/paginas/treinador/treinamentosPagina.jsx",
+      "bytes": 10823,
+      "sha256": "526d5e950463ca36ca0384131a48d8b8a5f0c1100cdd08e70051c989937470e0",
+      "linhas": 296
+    },
+    {
+      "arquivo": "src/principal.jsx",
+      "bytes": 1107,
+      "sha256": "a84d8314406b4a128c98e015dc34a37676b348d67d0f1619e533df9959aaaf0d",
+      "linhas": 28
+    },
+    {
+      "arquivo": "src/services/api.js",
+      "bytes": 3700,
+      "sha256": "c6d8e40a6beeb40d2c8cedd161d882aa8f346f66ff1975cb611e93684405179c",
+      "linhas": 166
+    },
+    {
+      "arquivo": "src/services/navigation.js",
+      "bytes": 3007,
+      "sha256": "742b5d94d528b43937f77a215b166c8f6b4f0fc955da923e72f66042ba5e601c",
+      "linhas": 44
+    },
+    {
+      "arquivo": "src/services/reports.js",
+      "bytes": 2914,
+      "sha256": "16b22651e5fb08ae4fbd306af87fb2b05f1d4d6496a4156cc14c30c33dfa2a8b",
+      "linhas": 44
+    },
+    {
+      "arquivo": "src/services/retirePwa.js",
+      "bytes": 978,
+      "sha256": "aed6554388c908fe23e163ca2e86d7b8327976bd0257833bd6cfab9d917fa6ba",
+      "linhas": 15
+    },
+    {
+      "arquivo": "src/services/session.js",
+      "bytes": 1656,
+      "sha256": "fe2bc8c4b4e65c0763e05bf9fb136d48980c3ba0a9d1c230f243ae471009f747",
+      "linhas": 41
+    },
+    {
+      "arquivo": "src/services/storage.js",
+      "bytes": 730,
+      "sha256": "0c552fe255ad178df870a744e19df016ad1a8c890ed1aa24f26b52aaa9c34424",
+      "linhas": 20
+    },
+    {
+      "arquivo": "src/styles/CardGrid.css",
+      "bytes": 4240,
+      "sha256": "8da25b22871c0620b95ff3810f518a6147d670d1e15fc3af0905debbcb07eb30",
+      "linhas": 108
+    },
+    {
+      "arquivo": "src/styles/CollapsiblePanel.css",
+      "bytes": 2192,
+      "sha256": "c65d3471ec23298ec0e7c07494c8ad3ca89f12542e6d9acec188f727a6b0fcb6",
+      "linhas": 32
+    },
+    {
+      "arquivo": "src/styles/ConfirmDialog.css",
+      "bytes": 1711,
+      "sha256": "f910a5546095b5248ff8d80136353096c64f29323e14115de25cb78a63465b1a",
+      "linhas": 94
+    },
+    {
+      "arquivo": "src/styles/LobbyLayout.css",
+      "bytes": 3943,
+      "sha256": "9ef6293585574800bb8523df983e9691c21eed5a16af3a25f8d8cfc432f88694",
+      "linhas": 49
+    },
+    {
+      "arquivo": "src/styles/MobileNavigation.css",
+      "bytes": 3206,
+      "sha256": "3790520f8c95bee836af2d4ddcaefd626cf7b522910e1623b86de8ed48cd0e7b",
+      "linhas": 95
+    },
+    {
+      "arquivo": "src/styles/PositionEvaluation.css",
+      "bytes": 1917,
+      "sha256": "381ae535f85894076bc87ebc555a22aaf125c141ca3d0990c5f6548e158b449f",
+      "linhas": 23
+    },
+    {
+      "arquivo": "src/styles/TrainingReview.css",
+      "bytes": 2982,
+      "sha256": "735b4a0c87cd43906f5e5b9c504ada1a6f6650262ff34d3d7ed6ad520e725b99",
+      "linhas": 32
+    },
+    {
+      "arquivo": "src/styles/UiConsistency.css",
+      "bytes": 3566,
+      "sha256": "a625f07e91134cef761ea68ffd89dba2949bdd198991f80717303fec98eb626b",
+      "linhas": 76
+    },
+    {
+      "arquivo": "src/styles/design-tokens.css",
+      "bytes": 2462,
+      "sha256": "afcdce438f0dc091f578fc8e34dc3f96bf3261fe8b7602717b1c58ec5d21c60e",
+      "linhas": 83
+    },
+    {
+      "arquivo": "src/styles/experience.css",
+      "bytes": 7236,
+      "sha256": "158e0bad57abed8eeeb2d188e8d8c1bbfea65390360d208ffcc9a031b4dec1f8",
+      "linhas": 73
+    },
+    {
+      "arquivo": "src/styles/global.css",
+      "bytes": 26106,
+      "sha256": "70ec3298cec6efd06f3490a0e9316f47735bf0d250a8338092429d70b7ab9c30",
+      "linhas": 1518
+    },
+    {
+      "arquivo": "src/styles/paginasAtleta/AthleteExperience.css",
+      "bytes": 30,
+      "sha256": "47c7c533d8117cd2c3cfe1aa0cccb10f0a7c51b4447e59dd290f946d9eaccf5b",
+      "linhas": 1
+    },
+    {
+      "arquivo": "src/styles/paginasAtleta/Lobby.css",
+      "bytes": 1197,
+      "sha256": "63f106916f0272268d41ee6a38b0129a02525ca01a85522732a6a27de55d395d",
+      "linhas": 73
+    },
+    {
+      "arquivo": "src/styles/paginasAtleta/PesquisaTime.css",
+      "bytes": 1773,
+      "sha256": "67408415be0f663d0276e5f25f939bdd39ef0b15f4f706ec93f9fa7a4f976531",
+      "linhas": 94
+    },
+    {
+      "arquivo": "src/styles/paginasPublicas/LoginPage.css",
+      "bytes": 6814,
+      "sha256": "a894540af851e8027f5c1abd264b0f405233dae836a4ffec5c1e39777ca55bf8",
+      "linhas": 86
+    },
+    {
+      "arquivo": "src/styles/paginasTreinador/AtletasTreinador.css",
+      "bytes": 11378,
+      "sha256": "899dec10f81fae18a93f3025f8ee873bb8b603cdb7c3ae4be48282fc55f87c33",
+      "linhas": 284
+    },
+    {
+      "arquivo": "src/styles/paginasTreinador/CoachExperience.css",
+      "bytes": 4362,
+      "sha256": "5210366b19bf452cccb2fd96e1eb9a798425227827b6bd0fb60da81ff627b1ca",
+      "linhas": 54
+    },
+    {
+      "arquivo": "src/styles/paginasTreinador/CoachMobileNavigation.css",
+      "bytes": 36,
+      "sha256": "57e946db10c80e4022d470a48f76f984ec3d6b55e57c28208647fbec07c7a0b0",
+      "linhas": 1
+    },
+    {
+      "arquivo": "src/styles/paginasTreinador/ConfigsTreinador.css",
+      "bytes": 3473,
+      "sha256": "32415e9b63035a103ed76841f0ec10045f272fd79255b973037fafb15780fd58",
+      "linhas": 172
+    },
+    {
+      "arquivo": "src/styles/paginasTreinador/DashboardAtleta.css",
+      "bytes": 902,
+      "sha256": "d14a9ca9b828c362a79567cedfaab14d0a086a4c95758617864e259acef93468",
+      "linhas": 12
+    },
+    {
+      "arquivo": "src/styles/paginasTreinador/GraficoEvolucaoEquipe.css",
+      "bytes": 2301,
+      "sha256": "8ba80c037c05d89a37dccaa6172e36e6afdf947f8de361b0b02071e816cbffef",
+      "linhas": 32
+    },
+    {
+      "arquivo": "src/styles/paginasTreinador/LobbyTreinador.css",
+      "bytes": 336,
+      "sha256": "a34efade746de881c5f3322634a015da074db40c4077fd08e963adba7b34dd12",
+      "linhas": 3
+    },
+    {
+      "arquivo": "src/styles/paginasTreinador/PrincipalTreinador.css",
+      "bytes": 9691,
+      "sha256": "f8a09d474fb100e479c24a2de5fc840d3105a9cb70607b37e6215acfa29cf58c",
+      "linhas": 234
+    },
+    {
+      "arquivo": "src/styles/paginasTreinador/SolicitacoesTreinador.css",
+      "bytes": 1601,
+      "sha256": "e5bef734fef1910bebd70e1da057440078178a4f5dfcf90ddf79117446b394c9",
+      "linhas": 24
+    },
+    {
+      "arquivo": "src/styles/paginasTreinador/treinamentosPagina.css",
+      "bytes": 6334,
+      "sha256": "222a1d8a0d8cce51f910ec3545e3c9384fc77239da455575e005c7e80b64411d",
+      "linhas": 336
+    },
+    {
+      "arquivo": "src/utils/athleteHighlights.js",
+      "bytes": 1369,
+      "sha256": "8f492975ae12a761a6482b6db653df4abf3d25059efa154a571527bf10868412",
+      "linhas": 27
+    },
+    {
+      "arquivo": "src/utils/athletePerformance.js",
+      "bytes": 3786,
+      "sha256": "05387633a812f697648153e37f09237c8ead31525e9a65362f09c36b1fb6b707",
+      "linhas": 58
+    },
+    {
+      "arquivo": "src/utils/athleteSearch.js",
+      "bytes": 363,
+      "sha256": "eba97d5198ca96cd1e8911f93064a1f52fbe781bfce74e2c9b494bdfa7e37532",
+      "linhas": 8
+    },
+    {
+      "arquivo": "src/utils/evaluationDraft.js",
+      "bytes": 1700,
+      "sha256": "77048b6ab79ab3b7b5bd9b1d1675f02ad3d53756728cc2579a85576f61773022",
+      "linhas": 26
+    },
+    {
+      "arquivo": "src/utils/formatters.js",
+      "bytes": 634,
+      "sha256": "2f0ff4307233ac64300d11baf3e9470b0eedd1cf456b1020e739fd51973a3dd7",
+      "linhas": 19
+    },
+    {
+      "arquivo": "src/utils/individualEvolution.js",
+      "bytes": 5592,
+      "sha256": "74660e24c2e3f0749f3657a62bf53df07b39ed0f5008cbb2d35a039fed61d204",
+      "linhas": 96
+    },
+    {
+      "arquivo": "src/utils/lastTraining.js",
+      "bytes": 788,
+      "sha256": "1c9a5764d3ae799ffd377ca320a2586e90dd2f6d3d0d44b52fb5b9f1e6deb466",
+      "linhas": 19
+    },
+    {
+      "arquivo": "src/utils/panelInteraction.js",
+      "bytes": 423,
+      "sha256": "3d6fe07e62a697b29866950a1908c7aec882c1eeffb782a5910f58599c71aaa5",
+      "linhas": 6
+    },
+    {
+      "arquivo": "src/utils/runUiAction.js",
+      "bytes": 213,
+      "sha256": "cfc1829303edd3ada2699deb071816bc2a63b479691de667917721b61749ff38",
+      "linhas": 10
+    },
+    {
+      "arquivo": "src/utils/selectors.js",
+      "bytes": 4934,
+      "sha256": "0855189b45c08d2305333f60541dd2f2941bbfdc08c266d6d7558b22f87a2beb",
+      "linhas": 110
+    },
+    {
+      "arquivo": "src/utils/teamPerformance.js",
+      "bytes": 4179,
+      "sha256": "1b65f8cf967722bed2da00553c83722ec767d5624bc5a503948b89b4c25b4615",
+      "linhas": 74
+    },
+    {
+      "arquivo": "tests/api-startup.test.js",
+      "bytes": 1512,
+      "sha256": "7856411d33b22a77734373b85e67f1c195271a8b3a4b4519cc003e3bbf094c51",
+      "linhas": 31
+    },
+    {
+      "arquivo": "tests/api.test.js",
+      "bytes": 5530,
+      "sha256": "3497f3822538ea88c47f91a21a4ac1ad92567dc9dad8ce69145ea02bab80b86e",
+      "linhas": 116
+    },
+    {
+      "arquivo": "tests/athlete-components.test.js",
+      "bytes": 22842,
+      "sha256": "ad614cd80bc22ca8bbd8a645b2da1e93f48e3ccf60c031f43081c67f676fca32",
+      "linhas": 363
+    },
+    {
+      "arquivo": "tests/athlete-highlights.test.js",
+      "bytes": 3110,
+      "sha256": "2ba4fa9d70bd0b2fc057d8d7ddc6fd39dcd7f2468d5e85421405d2fffcc7007f",
+      "linhas": 54
+    },
+    {
+      "arquivo": "tests/athlete-performance.test.js",
+      "bytes": 7423,
+      "sha256": "01b3ef3d94c4e6da99c93f3108076e06e0d63e1ce9ee98595dc6ff09523af16f",
+      "linhas": 121
+    },
+    {
+      "arquivo": "tests/athlete-search.test.js",
+      "bytes": 1193,
+      "sha256": "bc58911d1945a60979c1dc250ced25e95a97e609db43ee785539d1f02eca1165",
+      "linhas": 25
+    },
+    {
+      "arquivo": "tests/birth-date.test.js",
+      "bytes": 3086,
+      "sha256": "5ba8074ce5afef831752ad6d7b3128c51034ccad07055b16435b100c85b49330",
+      "linhas": 53
+    },
+    {
+      "arquivo": "tests/build-output-check.js",
+      "bytes": 1323,
+      "sha256": "c6488feb83f96368fd9aebef41cfe1f47e5c8f863bc81d54bf8da9e40ccc59be",
+      "linhas": 19
+    },
+    {
+      "arquivo": "tests/cards-preview.html",
+      "bytes": 282,
+      "sha256": "970ac31f668748964290bb5e7452a0a097a0b0d97fe7cb70aca2f76c24440054",
+      "linhas": 2
+    },
+    {
+      "arquivo": "tests/cards-preview.jsx",
+      "bytes": 2925,
+      "sha256": "d672670e7e9703444928588d6cf1590776aaae3f8f48cceb94ee9d04f4d4e869",
+      "linhas": 33
+    },
+    {
+      "arquivo": "tests/coach-performance.test.js",
+      "bytes": 5566,
+      "sha256": "0269d7f690be37bd715ed941d49dc22f98953fc3fccf6c685f8271c89892cee2",
+      "linhas": 84
+    },
+    {
+      "arquivo": "tests/consolidate-qa40.js",
+      "bytes": 1284,
+      "sha256": "bf34500e8a98a98592c4dd439c70e55eb3440f111d5abc82a5c4a603c6040ca5",
+      "linhas": 14
+    },
+    {
+      "arquivo": "tests/contracts.test.js",
+      "bytes": 1345,
+      "sha256": "9b8315c1ed05088067db57131a926595b66a6a4195ab523fc88740bcb5b23f19",
+      "linhas": 21
+    },
+    {
+      "arquivo": "tests/individual-evolution.test.js",
+      "bytes": 7687,
+      "sha256": "51d6e92918557306cfbb97dfc2b821a93e14220815d54de1adb9d65c3df02644",
+      "linhas": 113
+    },
+    {
+      "arquivo": "tests/integration-check.js",
+      "bytes": 27314,
+      "sha256": "407fd90c0a0c28319a04142a8b7fb6d746dee06dcb0d6965d91f5a83a2b981cb",
+      "linhas": 336
+    },
+    {
+      "arquivo": "tests/last-training.test.js",
+      "bytes": 1666,
+      "sha256": "5231a83c7a4111f50fdbbfae536b3f75777ad849229d067841ac69d873b9411d",
+      "linhas": 28
+    },
+    {
+      "arquivo": "tests/navigation.test.js",
+      "bytes": 3612,
+      "sha256": "578e9ad3bde0f1a13ddb9545b59d507540cfea3e2df1c4f00c7f4504a25aeefc",
+      "linhas": 68
+    },
+    {
+      "arquivo": "tests/position-evaluations.test.js",
+      "bytes": 13906,
+      "sha256": "c3ee73eee0a67bd3c61192002a40d35aaf1dcd82923a1896ae96183092c426ae",
+      "linhas": 175
+    },
+    {
+      "arquivo": "tests/position-integration-check.js",
+      "bytes": 21549,
+      "sha256": "7c23bc1bd9f2acd8a091edd4937966cdc35bbad91d9f1cd8127c546571971f33",
+      "linhas": 228
+    },
+    {
+      "arquivo": "tests/position-ui.html",
+      "bytes": 296,
+      "sha256": "d73319b6ca3600619bc27f524c5f67a83cce53684476ae25cdff93e86379b0fd",
+      "linhas": 1
+    },
+    {
+      "arquivo": "tests/position-ui.jsx",
+      "bytes": 2834,
+      "sha256": "8408e4ecf1e6578758b1379c1285445e6c87810d9bdf62af5b1c06688b9c2e44",
+      "linhas": 32
+    },
+    {
+      "arquivo": "tests/positions.test.js",
+      "bytes": 1488,
+      "sha256": "0ed0f271676d6e2f8f9dce3f27bd7a204f800a159658e854b67228fd8300598f",
+      "linhas": 29
+    },
+    {
+      "arquivo": "tests/pwa-retirement.test.js",
+      "bytes": 2526,
+      "sha256": "cc010c1b90f2ed40c53065d0889c75c8637e7cfac51a3ba25a4dc45cb2fb8890",
+      "linhas": 46
+    },
+    {
+      "arquivo": "tests/qa-browser.html",
+      "bytes": 475,
+      "sha256": "3c1d514cbcad2f98728d6581d5487f0a28ec2d2fb5d4e4b0052b280d1e519bd1",
+      "linhas": 1
+    },
+    {
+      "arquivo": "tests/qa-browser.jsx",
+      "bytes": 4269,
+      "sha256": "df7240bce7c9e6f566c611da8eb2869c287c38b2feab51d920309c0091ae5962",
+      "linhas": 54
+    },
+    {
+      "arquivo": "tests/ratings.test.js",
+      "bytes": 1401,
+      "sha256": "75da70aaea8c99a10dfcf938caf164a6e1f6ec98cb9eabc9fc2d5d8bf35c8598",
+      "linhas": 20
+    },
+    {
+      "arquivo": "tests/reports.test.js",
+      "bytes": 499,
+      "sha256": "42774008e5bf604cffda465cbad39da42e0fcd4f5ca896613e8151f7d348674e",
+      "linhas": 12
+    },
+    {
+      "arquivo": "tests/scenarios-40.js",
+      "bytes": 23817,
+      "sha256": "8c9c3eefd21fae6af440fd0bdb1a8d013781b0e16cb829bc30bf68d435240f04",
+      "linhas": 295
+    },
+    {
+      "arquivo": "tests/security-config.test.js",
+      "bytes": 3693,
+      "sha256": "8579c358a4af51decc50c498838ee4082ca10bba14c0f11c3ef72ed68498999e",
+      "linhas": 68
+    },
+    {
+      "arquivo": "tests/session.test.js",
+      "bytes": 6393,
+      "sha256": "b1f9fa289c9401ecbc4f6b31ac99c7c3d80a11aa551671bf4dbc5c09fec7a8b0",
+      "linhas": 111
+    },
+    {
+      "arquivo": "tests/team-evolution.test.js",
+      "bytes": 1603,
+      "sha256": "739a8ca06e18c92153ca8eb2a737a3d1da52934c933f58beee0dfa3965afa7c6",
+      "linhas": 25
+    },
+    {
+      "arquivo": "vite.config.js",
+      "bytes": 134,
+      "sha256": "50eaacd86a29376b17079387c9fce21f9a80b49612d915e18738d6999b73a27c",
+      "linhas": 4
+    }
+  ],
+  "WebKoreSlides": [
+    {
+      "arquivo": ".github/workflows/deploy.yml",
+      "bytes": 764,
+      "sha256": "0ea9003f46bd3d7db79620eef5598462391ec2833233bc47b1f93a32df4b05e0",
+      "linhas": 43
+    },
+    {
+      "arquivo": "APRESENTAR.cmd",
+      "bytes": 45,
+      "sha256": "2222bcd41c31659dcee89af484143eae6720648f835ff1bca46743bc662cbd13",
+      "linhas": 4
+    },
+    {
+      "arquivo": "COMO-APRESENTAR.txt",
+      "bytes": 1150,
+      "sha256": "74ca796d1edfcc3e98bcaaae80817d20eb9385fbdcabc74bd34c9cb5e73d584a",
+      "linhas": 20
+    },
+    {
+      "arquivo": "README.md",
+      "bytes": 5764,
+      "sha256": "f0edc22971527e8837cc9b50694a929479e885eaa673c89cd6f2bbc0e7781d9f",
+      "linhas": 54
+    },
+    {
+      "arquivo": "docs/ARENA-CINEMATOGRAFICA.md",
+      "bytes": 5246,
+      "sha256": "c46d68b4a66abfa86e9b61ef065c3f7553eb98e473ff596a14dc0672787ce98f",
+      "linhas": 46
+    },
+    {
+      "arquivo": "docs/MUSEU-PROTOTIPO.md",
+      "bytes": 9530,
+      "sha256": "8bf784f85d85acefb5d9790938dbe135a5e1202a706546a42163d3a9b9261426",
+      "linhas": 79
+    },
+    {
+      "arquivo": "docs/PERFORMANCE-UNIVERSE.md",
+      "bytes": 6120,
+      "sha256": "163a39926d529af872bf9962b9cefebfffb729af949662d81ba1c95ad4e56df9",
+      "linhas": 53
+    },
+    {
+      "arquivo": "docs/PLANO.md",
+      "bytes": 1905,
+      "sha256": "17fd774e85eec6d43bc46c5f3b9da0fe1f800bf6ebae5009b2f541bca5de0f17",
+      "linhas": 14
+    },
+    {
+      "arquivo": "docs/VALIDACAO.md",
+      "bytes": 3714,
+      "sha256": "6d80476472856420c33fb558d997feb6cbb61065b54797cba5d8a215d658f10e",
+      "linhas": 40
+    },
+    {
+      "arquivo": "index.html",
+      "bytes": 102593,
+      "sha256": "26106f48e0fd68e23494ba80c03f52666bc40edc82afe1ed4e982e1eca44d2f4",
+      "linhas": 1
+    },
+    {
+      "arquivo": "package-lock.json",
+      "bytes": 80706,
+      "sha256": "a6cfb54a025a2d5646fd61f9fe622ec6ca2812d2b4821e8d7d3a37f120e632df",
+      "linhas": 2242
+    },
+    {
+      "arquivo": "package.json",
+      "bytes": 889,
+      "sha256": "12447590df75c673f896e561eb30f27795776d73ae7a42244ef69a96644e6988",
+      "linhas": 33
+    },
+    {
+      "arquivo": "scripts/convert-athletes.mjs",
+      "bytes": 2733,
+      "sha256": "b16b7a11fe2334258ffffb9a8bea33d81ddce0010ed40c30380ca0ac1223ae4f",
+      "linhas": 55
+    },
+    {
+      "arquivo": "serve.mjs",
+      "bytes": 1733,
+      "sha256": "ad7ee0d54a41c63cebf44a084053d26ea509af3187cbf080b0e4cbc548a2ba6e",
+      "linhas": 55
+    },
+    {
+      "arquivo": "src/App.jsx",
+      "bytes": 16452,
+      "sha256": "f365b783e7f195d68680d1550ad15d483048b0b036fba356ae81f94842314b2e",
+      "linhas": 411
+    },
+    {
+      "arquivo": "src/cinematic.css",
+      "bytes": 8419,
+      "sha256": "61342f3c156a43bf527dbd75774d9d0550fe0c214384cc28b67f01f79d8f7552",
+      "linhas": 74
+    },
+    {
+      "arquivo": "src/components/CourtScene.jsx",
+      "bytes": 124,
+      "sha256": "ab051bb8a72575ced7a2e94c46a660704f8e92940080d0b9f0bdb006c41092b1",
+      "linhas": 2
+    },
+    {
+      "arquivo": "src/components/PerformanceUniverse.jsx",
+      "bytes": 12393,
+      "sha256": "c4ba9d29c039387b30e81ce33cc2c8cf8f19ee81046edd8f23b0f33c13bd1799",
+      "linhas": 102
+    },
+    {
+      "arquivo": "src/components/Presenter.jsx",
+      "bytes": 2986,
+      "sha256": "db6bd5dcb4936ee6dd85952f2b25e7cff0035f176afb4e889f6a9eddcba799a7",
+      "linhas": 21
+    },
+    {
+      "arquivo": "src/components/Visuals.jsx",
+      "bytes": 9827,
+      "sha256": "6dd050ffc3d5782de51b1deb0d9dd7bba0faa55a22e812248b96862ec7e2b2f1",
+      "linhas": 308
+    },
+    {
+      "arquivo": "src/components/createArena.js",
+      "bytes": 179,
+      "sha256": "c893681fb767a54fdd3d003e73abd88a77a55fd6fba3241ff00bac9d73797183",
+      "linhas": 2
+    },
+    {
+      "arquivo": "src/components/universe/createAthletes.js",
+      "bytes": 6296,
+      "sha256": "2eee473770b45911dba2f4518b94cdd26ef6f94ec8e35ebf587805182953e359",
+      "linhas": 145
+    },
+    {
+      "arquivo": "src/components/universe/createFeatureHall.js",
+      "bytes": 3923,
+      "sha256": "7a56fff064dac0c5f8f485ebd354dc07ef655639e217aee7161da065a98d921a",
+      "linhas": 70
+    },
+    {
+      "arquivo": "src/components/universe/createJourneyGallery.js",
+      "bytes": 2398,
+      "sha256": "8cf8ec4d4577b44173034fb05636e383c79040834cf29c758147422ca3fd84a5",
+      "linhas": 41
+    },
+    {
+      "arquivo": "src/components/universe/createMuseum.js",
+      "bytes": 24016,
+      "sha256": "d2ed92e6be78e48690b6c8f5f8858c9c6acc08ae0c014ff039d52beac97196bb",
+      "linhas": 338
+    },
+    {
+      "arquivo": "src/components/universe/createPerformanceUniverse.js",
+      "bytes": 16638,
+      "sha256": "2e1c54828bafa5e869e8363d65e2988cfde1b8074900dcd6566c8916efc8a072",
+      "linhas": 131
+    },
+    {
+      "arquivo": "src/components/universe/createPresentationWorld.js",
+      "bytes": 1531,
+      "sha256": "2c76afc8e05f0195a730e228b0b542adf09ee4eaaf0d0f82702b8118871ede28",
+      "linhas": 20
+    },
+    {
+      "arquivo": "src/components/universe/createRotunda.js",
+      "bytes": 12270,
+      "sha256": "8047ef2e83421078fe5c69f54eacd31f9683aa8874b7161392b785ab5ce67f6f",
+      "linhas": 212
+    },
+    {
+      "arquivo": "src/components/universe/presets.js",
+      "bytes": 4019,
+      "sha256": "499eb0ce68c224554bf3960c26eb6f79c6277607c9e8c6595aca7eb3b08ebf0e",
+      "linhas": 59
+    },
+    {
+      "arquivo": "src/data/content.js",
+      "bytes": 9137,
+      "sha256": "f996e5e482dd31c998997aba7fb86d0cf2868ee20767e3e5aeb16ac3efc2ea10",
+      "linhas": 232
+    },
+    {
+      "arquivo": "src/data/presenter.js",
+      "bytes": 3293,
+      "sha256": "c266108ad03c4745b219769858d9815c1d830ef10aede034cc0ff73a3e0b73dc",
+      "linhas": 14
+    },
+    {
+      "arquivo": "src/data/screens.js",
+      "bytes": 132391,
+      "sha256": "3f84be6ed290c5c52e531612f85a92a6df09970f82589dcbf7c62b59c4faf267",
+      "linhas": 1
+    },
+    {
+      "arquivo": "src/main.jsx",
+      "bytes": 457,
+      "sha256": "ccf47712bd1cc7e8186146009c0db29563cc0ec3698664eae75fc21385bb2e4d",
+      "linhas": 17
+    },
+    {
+      "arquivo": "src/museum.css",
+      "bytes": 9144,
+      "sha256": "5a0a1e63c0c077b7e62cd38fa6b8a5c76bb2e00d3de37e79448d88ae3dbdb667",
+      "linhas": 97
+    },
+    {
+      "arquivo": "src/refinement.css",
+      "bytes": 13057,
+      "sha256": "4eeb494c1f6d8e3c021ca3c35925ff1d806edc42010a24f234abee46776662ac",
+      "linhas": 164
+    },
+    {
+      "arquivo": "src/slides/Scenes.jsx",
+      "bytes": 15908,
+      "sha256": "085686795be4de4916c0634277aa816cf40d1275923d40a88e55d0e2a530c766",
+      "linhas": 314
+    },
+    {
+      "arquivo": "src/styles.css",
+      "bytes": 33092,
+      "sha256": "178880ac3e34815ac26798f5ea7522c8d233a8124558f4d968380256896f0bb4",
+      "linhas": 1987
+    },
+    {
+      "arquivo": "src/universe.css",
+      "bytes": 4715,
+      "sha256": "32e98845dc6fc53001a17af22b3976256f9226a5795d98fc9de97ecafdaffa41",
+      "linhas": 46
+    },
+    {
+      "arquivo": "tests/arena-inspect.mjs",
+      "bytes": 1433,
+      "sha256": "d09d5cff8dd4efa280dd05724f77fd72d508c2a5816b923be449bcb05172f564",
+      "linhas": 4
+    },
+    {
+      "arquivo": "tests/arena.mjs",
+      "bytes": 11072,
+      "sha256": "25ddf4c3a20307b6fc46e9410f0af3708d75b699ce8444277337d721b30fa260",
+      "linhas": 73
+    },
+    {
+      "arquivo": "tests/athletes.mjs",
+      "bytes": 1963,
+      "sha256": "612726fe22180b1af035db23d15c5cd5fd8784991abb1c5453325b12bce707fb",
+      "linhas": 45
+    },
+    {
+      "arquivo": "tests/browser.mjs",
+      "bytes": 13234,
+      "sha256": "9505c7ff6a2a1ebf998068291adb85cbfc074ab468d77b36c788a10e831447df",
+      "linhas": 396
+    },
+    {
+      "arquivo": "tests/capture-product.mjs",
+      "bytes": 4561,
+      "sha256": "2a533ca923397ba790acafaa1a3532f6d16ddabeaa097c80a2d11f45454d68bc",
+      "linhas": 18
+    },
+    {
+      "arquivo": "tests/final-capture.mjs",
+      "bytes": 2041,
+      "sha256": "cc5a2279aa6c24ef2de89a1238890aea1efd49ca21664d1d058d8232738a4d3b",
+      "linhas": 8
+    },
+    {
+      "arquivo": "tests/inspect.mjs",
+      "bytes": 702,
+      "sha256": "ef5dd99d92fa57afadd6aaec2ff3a3fb85b8ca7b3f0b336737c5053cc44f4491",
+      "linhas": 6
+    },
+    {
+      "arquivo": "tests/journey-cycles.mjs",
+      "bytes": 3740,
+      "sha256": "7db0e3947f78500ec25253450313d0a987ec77a07d4767d42a0b833c804db3c1",
+      "linhas": 63
+    },
+    {
+      "arquivo": "tests/journey-travel.mjs",
+      "bytes": 4615,
+      "sha256": "ba33e1d4f58ec315ee16bc4e1a024e19625ea78893c21d505a8af89fb9c075f2",
+      "linhas": 82
+    },
+    {
+      "arquivo": "tests/museum-travel.mjs",
+      "bytes": 2285,
+      "sha256": "fd8253f0df9398eb6dbc77ef161ee443f3a0da1bde22cb5b2ef9deb4abf98cfd",
+      "linhas": 20
+    },
+    {
+      "arquivo": "tests/museum.mjs",
+      "bytes": 5880,
+      "sha256": "2f0a7e2031a775ebf3e118bd7befc78ec8818b5cfd7201a1c89787f3d9360c03",
+      "linhas": 38
+    },
+    {
+      "arquivo": "tests/navigation.mjs",
+      "bytes": 3443,
+      "sha256": "a9cb6ec3f68cf0c069a13eda69b87ecf8fa0446c9603d60240d232ca19a090cf",
+      "linhas": 59
+    },
+    {
+      "arquivo": "tests/opening.mjs",
+      "bytes": 4164,
+      "sha256": "a23ed2833db7a2f9db76c6d63555992549d953a6edbe1829bba17bfc2894da80",
+      "linhas": 54
+    },
+    {
+      "arquivo": "tests/refinement.mjs",
+      "bytes": 9346,
+      "sha256": "eb2a45b6508369a1b065d2f96d1457ffb3a0018da3950494d7905384146f8613",
+      "linhas": 30
+    },
+    {
+      "arquivo": "tests/solution.mjs",
+      "bytes": 3018,
+      "sha256": "66c123f579cb61ac0d8d92747dd120c370497d0b400bcd513beadffffd78ffc8",
+      "linhas": 63
+    },
+    {
+      "arquivo": "tests/states.mjs",
+      "bytes": 4456,
+      "sha256": "df7e7925be7d405447e333f722d9a60a362ce81699a4b555fd61c1a645f877be",
+      "linhas": 132
+    },
+    {
+      "arquivo": "tests/universe-inspect.mjs",
+      "bytes": 1320,
+      "sha256": "f362b314c04135d34b82adaf23044b1f4902c2170b41700dad4fb6270dfe4c8f",
+      "linhas": 4
+    },
+    {
+      "arquivo": "tests/universe.mjs",
+      "bytes": 14605,
+      "sha256": "aa9175bb1c386fd1e2b29df0a8d7e9bf74b302314afe6451012fa3c7607a3815",
+      "linhas": 96
+    },
+    {
+      "arquivo": "vite.config.js",
+      "bytes": 342,
+      "sha256": "dadac67b7204e2c48ebc1a10baf7bb06c248c97b687601721f24e1231cc2a68f",
+      "linhas": 17
+    }
+  ]
+}

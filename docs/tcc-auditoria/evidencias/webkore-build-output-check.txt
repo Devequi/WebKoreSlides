@@ -1,0 +1,1 @@
+Build validado: sem manifest, instalação, registro de worker, Workbox ou ícones PWA; apenas desativação na URL antiga.

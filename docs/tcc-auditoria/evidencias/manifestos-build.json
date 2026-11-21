@@ -1,0 +1,216 @@
+{
+  "build-webkore": [
+    {
+      "arquivo": "assets/AtletasTreinador-C1ISkEQ_.js",
+      "bytes": 16545,
+      "sha256": "1e2c5f9d1cbb4c566aa4647ba3d742530717b542264fe32d2e70c1661f1ab981"
+    },
+    {
+      "arquivo": "assets/AtletasTreinador-DwGkrrxA.css",
+      "bytes": 9572,
+      "sha256": "037b66c503f2c78811f588c2f894593b9a5dce181e7997301300c8a8e73d394a"
+    },
+    {
+      "arquivo": "assets/AvaliacaoPosicao-BK_M0PKu.js",
+      "bytes": 12364,
+      "sha256": "4b254f26ec4fa1a7d65ebf65f3a95ae0c305716e16dbed13ffa7db1148e451cd"
+    },
+    {
+      "arquivo": "assets/AvaliacaoPosicao-CV7xSr2R.css",
+      "bytes": 3630,
+      "sha256": "81e728632bc252046468b3c72698d0692ae9f565fc362fe1ae2ffc4df1637d37"
+    },
+    {
+      "arquivo": "assets/ConfigsTreinador-Baqpzj8c.js",
+      "bytes": 8156,
+      "sha256": "bd4be05ee95b26ed3cfe3a1d72a632d609688fdaa82db1aad4f0923831d9c2aa"
+    },
+    {
+      "arquivo": "assets/EvolutionPlot-biInXUTN.css",
+      "bytes": 2019,
+      "sha256": "425757534a97edc2766f5ba5453e18f830a7b978007dcd171b033a681cbe97a4"
+    },
+    {
+      "arquivo": "assets/EvolutionPlot-d5AJFlBq.js",
+      "bytes": 372396,
+      "sha256": "5f674f43f324806b9a4503b70bda2dc79b4309cc08f28730be182d2e6d809d98"
+    },
+    {
+      "arquivo": "assets/GraficoEvolucao-CBu6Mymk.js",
+      "bytes": 3601,
+      "sha256": "130f110405458e4c537dfa85d1e7826c628ac978f70c166c038635fdf45068f6"
+    },
+    {
+      "arquivo": "assets/HistoricoTreinos-8Za-1by7.js",
+      "bytes": 4680,
+      "sha256": "bd56c26d0a3912581760ce42b6f1da91162abed7cd264b17cc0f5d88fcca3c96"
+    },
+    {
+      "arquivo": "assets/index-BhRU66We.css",
+      "bytes": 57992,
+      "sha256": "3d586697ffd67a2b4fa3a900a1c3b6f5a7de3d58347c80acd65c33d0079e419f"
+    },
+    {
+      "arquivo": "assets/index-BR_Smi-A.js",
+      "bytes": 264245,
+      "sha256": "2a6dbf465910288b5806c0eb98bc742ccf64528dbbe19b30b772ead8fc939655"
+    },
+    {
+      "arquivo": "assets/PainelAtleta-BwEdAKy8.js",
+      "bytes": 3149,
+      "sha256": "dd65004f8e5131d76745969aad77495bbe0d1c334ace0ac37a6f6a6ffd157dab"
+    },
+    {
+      "arquivo": "assets/PrincipalTreinador-Bii1FMUB.css",
+      "bytes": 8280,
+      "sha256": "07524e9ca06359a3435cb306f97cce377a3c18101568474087158e84ce4bbf6d"
+    },
+    {
+      "arquivo": "assets/PrincipalTreinador-DyHqwo3u.js",
+      "bytes": 9773,
+      "sha256": "55e8d527918b161d149391cf1410d9ac704b81f72b79b288c548d717e16683be"
+    },
+    {
+      "arquivo": "assets/treinamentosPagina-BdvtKrwB.css",
+      "bytes": 7191,
+      "sha256": "26386e06d4514894df5de34d4740170ee7b4e06b30dc6db56f0b0c67d0952550"
+    },
+    {
+      "arquivo": "assets/treinamentosPagina-BH1ajMHK.js",
+      "bytes": 14670,
+      "sha256": "67d34251c152beca9286d8f2efcbaee49bf2976f567ec874853690f6a2b5311b"
+    },
+    {
+      "arquivo": "icons/logoWK.png",
+      "bytes": 76595,
+      "sha256": "8c1b035b3b6d7a5db1c79666ba8475622075ee0604840077ff2e54325e0e1901"
+    },
+    {
+      "arquivo": "index.html",
+      "bytes": 673,
+      "sha256": "233e5255b515bfd3540fd9cf2c6a93324dfb34e12f620f3b1f710165c0b1d715"
+    },
+    {
+      "arquivo": "sw.js",
+      "bytes": 855,
+      "sha256": "80eb3c4f6d6c5a404483f1283e69746b5dd28987f5d0c7306e287fb8a2da48bf"
+    }
+  ],
+  "build-slides": [
+    {
+      "arquivo": "assets/charts-CoFKAMqZ.js",
+      "bytes": 12023,
+      "sha256": "8c351b0cbacf66ba4e179fb3c3aff5ce1fa438b27efbb9cf35662506724bbbda"
+    },
+    {
+      "arquivo": "assets/index-G17VUEL1.css",
+      "bytes": 59668,
+      "sha256": "c63d8c9eb87df086e0830fa1395514e08c475346283216d5f928cf7c05b56767"
+    },
+    {
+      "arquivo": "assets/index-Jd0nMUxT.js",
+      "bytes": 639055,
+      "sha256": "393e6ae8e8f2952428438477d5cb54fae2348cf18e684412e7824643ad6c6ba3"
+    },
+    {
+      "arquivo": "assets/space-grotesk-latin-500-normal-CNSSEhBt.woff",
+      "bytes": 16988,
+      "sha256": "aa3f2941f6db6ca253c9f55bb173e1a1ade690dcc50e501119814a4414027df3"
+    },
+    {
+      "arquivo": "assets/space-grotesk-latin-500-normal-lFbtlQH6.woff2",
+      "bytes": 13312,
+      "sha256": "1b1a8131d9edf975d9decee81e2f2bf504812f7a4f498e5500f28a613e22e64c"
+    },
+    {
+      "arquivo": "assets/space-grotesk-latin-600-normal-BflQw4A9.woff",
+      "bytes": 16884,
+      "sha256": "1c7ffb357cef0950935783c5a50e140e092f05c814da5b196e67a64e69cb2991"
+    },
+    {
+      "arquivo": "assets/space-grotesk-latin-600-normal-DjKNqYRj.woff2",
+      "bytes": 13284,
+      "sha256": "685bbbf69fa616df1ef81847c85fc76be097ddfb3468ff2257be54511ab3130f"
+    },
+    {
+      "arquivo": "assets/three-BxnPPpyS.js",
+      "bytes": 632335,
+      "sha256": "6d014757cb286a51023bd566537537e62f7410be5491d5ff7efc6b40b678a68a"
+    },
+    {
+      "arquivo": "index.html",
+      "bytes": 102897,
+      "sha256": "214be230fab3bef2915ca349eb05ecfc0cecbdfff7f62207c4111bbca805bb85"
+    },
+    {
+      "arquivo": "logo.png",
+      "bytes": 76595,
+      "sha256": "8c1b035b3b6d7a5db1c79666ba8475622075ee0604840077ff2e54325e0e1901"
+    },
+    {
+      "arquivo": "models/Ch45_nonPBR.fbx",
+      "bytes": 16610864,
+      "sha256": "b0ba30366d56a8ce782eb0d400f4f9abdd5c3e42cb3afa586860e88f2d4d9cbc"
+    },
+    {
+      "arquivo": "models/Defeated.fbx",
+      "bytes": 17083024,
+      "sha256": "71f7ba79537c4c65c9f01601df252d757dfe8ce47aee76f63a256af65e1754df"
+    },
+    {
+      "arquivo": "models/Header Soccerball.fbx",
+      "bytes": 16760224,
+      "sha256": "3dd75d0e3918e0d24bb7d2d393a6bf942c8dddbe0398c67a493ffe5e6f262ec8"
+    },
+    {
+      "arquivo": "models/Offensive Idle.fbx",
+      "bytes": 17335744,
+      "sha256": "382a3abece911824b2c44690489469c5d3cba834f3cce9b09168db0ddcb5013d"
+    },
+    {
+      "arquivo": "models/Soccer Idle.fbx",
+      "bytes": 17051152,
+      "sha256": "4e46dbe7ad2e405586ea10a4fde80abcdf68d1e210baec2ce4856962da7357c7"
+    },
+    {
+      "arquivo": "models/webkore-athlete.glb",
+      "bytes": 1646504,
+      "sha256": "e626eaa4dd26e57f3f72633b8c8a4e8e7239054c2e38822f3a173820832a90d8"
+    },
+    {
+      "arquivo": "screens/avaliacao.png",
+      "bytes": 30403,
+      "sha256": "29ca02c2de8b6428ce3dfa0578d55f80727bea46ab30eb15da1c93a1f936a08a"
+    },
+    {
+      "arquivo": "screens/entrada.png",
+      "bytes": 14561,
+      "sha256": "78b03461d64e97043855af62c3aed9e26e19b44deb09f8be265779f41b41316d"
+    },
+    {
+      "arquivo": "screens/equipes.png",
+      "bytes": 8462,
+      "sha256": "a29d3ef894a692c27f173aff1d6faf2e9dc4dfb5374948378622190c27dd3152"
+    },
+    {
+      "arquivo": "screens/evolucao.png",
+      "bytes": 19182,
+      "sha256": "500530960fd63d02e0d4143ff98488a70d62075fdf8346f3273a85cfc3c0151b"
+    },
+    {
+      "arquivo": "screens/solicitacao.png",
+      "bytes": 9647,
+      "sha256": "4ed2387d61a2f01e95d2dda0d3a6fb35145f0f591af86fe64eb1e1cebb6631ba"
+    },
+    {
+      "arquivo": "screens/treinos.png",
+      "bytes": 16851,
+      "sha256": "6704f0493a2242b8258688b9ed47418e3e4fae2e7ef8cfa4e042efe7ca6783f0"
+    },
+    {
+      "arquivo": "space-grotesk-LICENSE.txt",
+      "bytes": 4401,
+      "sha256": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943"
+    }
+  ]
+}

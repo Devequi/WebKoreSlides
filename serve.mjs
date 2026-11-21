@@ -21,9 +21,10 @@ try {
 }
 const server = http.createServer(async (req, res) => {
   try {
-    const pathname = decodeURIComponent(
+    const requestedPath = decodeURIComponent(
       new URL(req.url, "http://localhost").pathname,
     );
+    const pathname = requestedPath.replace(/^\/WebKoreSlides(?=\/|$)/, "");
     const path = resolve(
       root,
       `.${pathname === "/" ? "/index.html" : pathname}`,

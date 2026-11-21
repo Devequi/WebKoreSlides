@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "10 capítulos e todas as etapas nas duas resoluções",
+    "Teclado, botões, retorno de etapa, retorno entre slides e reinício",
+    "Key repeat e navegação rápida não bloqueiam",
+    "Menu dez capítulos, Escape e foco",
+    "API manual, reprodução, pausa e repetição",
+    "Three.js único, fallback por perda de contexto e sem WebGL",
+    "Movimento reduzido pelo sistema e botão",
+    "Fullscreen entrada e saída",
+    "Apresentador em janela separada: notas, prévias e sincronização",
+    "Sem conexão: navegação completa, todas as capturas e CSV",
+    "Tela compacta sem overflow horizontal"
+  ],
+  "errors": [
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "remote": [],
+  "overflow": []
+}
