@@ -12,6 +12,7 @@ import {
   Clock3,
 } from "lucide-react";
 import { PerformanceUniverse } from "./components/PerformanceUniverse";
+import { DemoUsers } from "./components/DemoUsers";
 import { Presenter } from "./components/Presenter";
 import { stages } from "./data/presenter";
 import { slides } from "./data/content";
@@ -96,12 +97,6 @@ export default function App() {
     return () => {bus.close();channel.current=null;};
   }, [embedded, presenterWindow]);
   useEffect(() => { channel.current?.postMessage({ type:'state', index, step, seconds, reduced: reduced || systemReduced }); }, [index, step, seconds, reduced, systemReduced]);
-  function openPresenter() {
-    if (!('BroadcastChannel' in window)) {setPresenterPanel(true);setNotice('Notas abertas nesta janela; sincronização não disponível.');return;}
-    const url = new URL(location.href); url.search = '?presenter';
-    const win = window.open(url, 'webkore-presenter', 'popup,width=1280,height=850');
-    if (!win || !('BroadcastChannel' in window)) { setPresenterPanel(true); setNotice('Use o painel de notas nesta janela.'); }
-  }
   useEffect(() => {
     history.replaceState(null, "", `#${index + 1}`);
     heading.current?.focus({ preventScroll: true });
@@ -130,7 +125,7 @@ export default function App() {
   }, [menu]);
   useEffect(() => {
     function key(e) {
-      if (presenterWindow || embedded) return;
+      if (presenterWindow || embedded || document.querySelector("dialog[open]")) return;
       if (e.repeat) return;
       if (menu) {
         if (e.key === "Escape") {
@@ -235,8 +230,7 @@ export default function App() {
             TRABALHO DE CONCLUSÃO DE CURSO <i /> {slides[index].name}
           </span>
           <div className="toolbar">
-            <button title="Abrir controle em outra janela" aria-label="Modo do apresentador" onClick={openPresenter}>Notas</button>
-            <button title="Notas nesta janela" aria-label="Notas nesta janela" onClick={()=>setPresenterPanel(v=>!v)}>N</button>
+            <DemoUsers />
             <span className="timer" aria-label="Tempo decorrido">
               <Clock3 size={14} />
               {String(Math.floor(seconds / 60)).padStart(2, "0")}:
@@ -286,7 +280,7 @@ export default function App() {
               initial={{ opacity: 0, x: index === 2 ? 0 : 24, y: [3,6,8].includes(index) ? 18 : 0, scale: index === 9 ? 0.97 : 1 }}
               animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
               exit={{ opacity: 0, x: index === 1 ? -32 : -12, y: index === 8 ? -14 : 0 }}
-              transition={{ duration: reduced || systemReduced ? 0 : 1.4 }}
+              transition={{ duration: reduced || systemReduced ? 0 : 3 }}
             >
               {index !== 0 && index !== 9 && (
                 <div className="slide-heading">

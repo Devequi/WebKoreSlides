@@ -1,29 +1,80 @@
 import * as T from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {createPerformanceUniverse} from './createPerformanceUniverse';
-import {createMuseum} from './createMuseum';
+// Keep visited rooms on the same renderer and select only the latest destination.
+export function createPresentationWorld(renderer, camera, invalidate, onError) {
+  const scene = new T.Scene();
+  const rooms = new Map();
+  const pending = new Map();
+  let active, previous = -1, request = 0, disposed = false;
+  const environment = new RoomEnvironment();
+  const pmrem = new T.PMREMGenerator(renderer);
+  const target = pmrem.fromScene(environment);
+  environment.dispose();
+  pmrem.dispose();
+  scene.environment = target.texture;
+  scene.environmentIntensity = .3;
 
-// One renderer / one root scene. The first five chapters share the museum.
-export function createPresentationWorld(renderer,camera,invalidate,pbrTextures){
-  const original=createPerformanceUniverse(renderer,camera),museum=createMuseum(camera,renderer,invalidate,pbrTextures);
-  const scene=new T.Scene(),originalGroup=new T.Group(),museumGroup=new T.Group();
-  originalGroup.add(...original.scene.children.slice());museumGroup.add(...museum.scene.children.slice());scene.add(originalGroup,museumGroup);
-  let previous=-1,active=original;
-  const environmentScene=new RoomEnvironment(),pmrem=new T.PMREMGenerator(renderer);
-  pmrem.compileCubemapShader();
-  const environmentTarget=pmrem.fromScene(environmentScene);
-  environmentScene.dispose();pmrem.dispose();
-  scene.environment=environmentTarget.texture;scene.environmentIntensity=.3;
-  function setChapter(index,step,options){
-    const inMuseum=index>=0&&index<=4;active=inMuseum?museum:original;
-    originalGroup.visible=!inMuseum;museumGroup.visible=inMuseum;
-    scene.fog=active.scene.fog;scene.background=inMuseum?new T.Color(0x0b1820):null;
-    const lowQuality=renderer.presentationQuality==='low';
-    renderer.shadowMap.enabled=inMuseum && index!==0 && !lowQuality;renderer.shadowMap.type=T.PCFShadowMap;
-    renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=inMuseum && !lowQuality;
-    active.setChapter(index,step,{...options,previous});previous=index;
+  async function loadRoom(key) {
+    let room;
+    if (key === 'museum') {
+      const [{createMuseum}, textures] = await Promise.all([
+        import('./createMuseum'), loadPresentationTextures(renderer)
+      ]);
+      if (disposed) {
+        Object.values(textures).flatMap(Object.values).forEach(texture => texture.dispose());
+        return;
+      }
+      room = createMuseum(camera, renderer, invalidate, textures);
+    } else {
+      const {createPerformanceUniverse} = await import('./createPerformanceUniverse');
+      if (disposed) return;
+      room = createPerformanceUniverse(renderer, camera);
+    }
+    room.scene.visible = false;
+    scene.add(room.scene);
+    rooms.set(key, room);
+    return room;
   }
-  return {scene,setChapter,update:args=>active.update(args),diagnostics:()=>{const d=active.diagnostics(),a=original.diagnostics(),b=museum.diagnostics();return {...d,geometryBudget:a.geometryBudget+b.geometryBudget+1,textureBudget:a.textureBudget+b.textureBudget+12};},dispose(){original.dispose();museum.dispose();scene.clear();environmentTarget.dispose();}};
+
+  async function setChapter(index, step, options) {
+    const version = ++request;
+    const museum = index <= 4;
+    const key = museum ? 'museum' : 'universe';
+    try {
+      let room = rooms.get(key);
+      if (!room) {
+        if (!pending.has(key)) pending.set(key, loadRoom(key));
+        room = await pending.get(key);
+      }
+      if (disposed || version !== request) return;
+      if (active) active.scene.visible = false;
+      active = room;
+      room.scene.visible = true;
+      scene.fog = room.scene.fog;
+      scene.background = museum ? new T.Color(0x0b1820) : null;
+      renderer.shadowMap.enabled = museum && index !== 0 && renderer.presentationQuality !== 'low';
+      renderer.shadowMap.type = T.PCFShadowMap;
+      renderer.shadowMap.autoUpdate = false;
+      renderer.shadowMap.needsUpdate = renderer.shadowMap.enabled;
+      room.setChapter(index, step, {...options, previous});
+      previous = index;
+      invalidate();
+    } catch (error) {
+      pending.delete(key);
+      if (!disposed && version === request) onError(error);
+    }
+  }
+  return {
+    scene, setChapter, get ready() { return Boolean(active); },
+    update: args => active.update(args),
+    diagnostics: () => active.diagnostics(),
+    dispose() {
+      disposed = true;
+      rooms.forEach(room => room.dispose());
+      scene.clear();
+      target.dispose();
+    }
+  };
 }
 
 const textureFiles={

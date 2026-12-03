@@ -90,7 +90,8 @@ function stratify(source) {
 export function createAthletes(panels, pedestal, invalidate) {
   const panelMaterial=hologram(false), centralMaterial=hologram(true);
   const actors=[], geometries=new Set(), skeletons=new Set();
-  let started=false, disposed=false, ready=false;
+  let started=false, disposed=false, template, clips;
+  const mounted = new Set();
 
   async function load(){
     const buffer=await preloadAthleteModel();
@@ -102,11 +103,17 @@ export function createAthletes(panels, pedestal, invalidate) {
       }
     });
     if(disposed){releaseAssets();return;}
-    const clips=new Map(gltf.animations.map(c=>[c.name,c]));
+    template = gltf.scene;
+    clips = new Map(gltf.animations.map(c=>[c.name,c]));
+    invalidate();
+  }
+  function mountVisible(panelsVisible, centralVisible) {
     const anchors=[...panels,pedestal];
     for(const [index,anchor] of anchors.entries()){
       const central=anchor===pedestal;
-      const root=clone(gltf.scene);
+      if (mounted.has(anchor) || !(central ? centralVisible : panelsVisible)) continue;
+      mounted.add(anchor);
+      const root=clone(template);
       root.name='Atleta '+(index+1);
       root.traverse(mesh=>{
         if(!mesh.isSkinnedMesh)return;
@@ -125,8 +132,7 @@ export function createAthletes(panels, pedestal, invalidate) {
       const action=mixer.clipAction(clip).play();
       actors.push({root,mixer,action,offset:clip.duration*(central?((index*.27+.13)%1):exhibitPhases[index]),central});
     }
-    ready=true;
-    invalidate();
+
   }
   function releaseAssets(){
     skeletons.forEach(s=>s.dispose());geometries.forEach(g=>g.dispose());
@@ -134,7 +140,10 @@ export function createAthletes(panels, pedestal, invalidate) {
   }
   return {
     update({time,panelsVisible,centralVisible,centralGain=1,gain,scatter}){
-      if(!started){started=true;load().catch(e=>{if(!disposed)console.warn('WebKore: atletas indisponíveis.',e.message);});}
+      if(!started && (panelsVisible || centralVisible)){started=true;load().catch(e=>{if(!disposed)console.warn('WebKore: atletas indisponíveis.',e.message);});}
+      if (template && ((panelsVisible && !mounted.has(panels[0])) || (centralVisible && !mounted.has(pedestal)))) {
+        mountVisible(panelsVisible, centralVisible);
+      }
       panelMaterial.uniforms.gain.value=gain;
       centralMaterial.uniforms.scatter.value=scatter;
       centralMaterial.uniforms.gain.value=centralGain;
@@ -142,11 +151,11 @@ export function createAthletes(panels, pedestal, invalidate) {
         if(actor.central?centralVisible:panelsVisible)actor.mixer.setTime(time+actor.offset);
       }
     },
-    get count(){return ready?actors.length:0;},
+    get count(){return actors.length;},
     dispose(){
       disposed=true;
       for(const {root,mixer} of actors){mixer.stopAllAction();mixer.uncacheRoot(root);root.removeFromParent();}
-      actors.length=0;releaseAssets();panelMaterial.dispose();centralMaterial.dispose();
+      actors.length=0;mounted.clear();template=null;releaseAssets();panelMaterial.dispose();centralMaterial.dispose();
     }
   };
 }

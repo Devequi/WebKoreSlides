@@ -68,7 +68,7 @@ export function createPerformanceUniverse(renderer,camera){
     from.set(current);target.set(positionsFor(index,step));
     const nextCenters=groupCenters(index,step);for(let i=0;i<GROUP_COUNT;i++){fromCenters[i]=[...centers[i]];targetCenters[i]=nextCenters[i];}
     state.fromCamera.copy(camera.position);state.fromLook.copy(look);state.fromFov=camera.fov;
-    state.index=index;state.step=step;state.pose=chapterPose(index,step);state.started=performance.now();state.duration=index===state.previousIndex?500:1400;state.progress=immediate?1:0;state.immediate=immediate;state.previousIndex=index;
+    state.index=index;state.step=step;state.pose=chapterPose(index,step);state.started=performance.now();state.duration=index===state.previousIndex?500:3000;state.progress=immediate?1:0;state.immediate=immediate;state.previousIndex=index;
     if(immediate){current.set(target);for(let i=0;i<GROUP_COUNT;i++)centers[i]=[...targetCenters[i]];camera.position.set(...state.pose.camera);look.set(...state.pose.look);camera.fov=state.pose.fov;}
   }
   function update({time,now=performance.now(),intro=3.4,reduced=false,pointer={x:0,y:0}}){

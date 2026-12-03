@@ -4,8 +4,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-import {createPresentationWorld,loadPresentationTextures} from './universe/createPresentationWorld';
-import {preloadAthleteModel} from './universe/createAthletes';
+import {createPresentationWorld} from './universe/createPresentationWorld';
 import {positionsFor,chapterPose,NODE_COUNT,seed} from './universe/presets';
 
 const INTRO=5.4;
@@ -14,10 +13,10 @@ export function PerformanceUniverse({index,step=0,reduced,introSkip=0,restartTok
   props.current={index,step,reduced,restartToken};
   const [fallback,setFallback]=useState(false);callback.current=onPhase;travelCallback.current=onTravel;
   useEffect(()=>{
-    let renderer,engine,composer,bloom,output,observer,frame=0,disposed=false,loadedTextures;
+    let renderer,engine,composer,bloom,output,observer,frame=0,disposed=false;
     const el=host.current;
     function refresh(){if(disposed)return;cancelAnimationFrame(frame);if(runtime.current)runtime.current.last=0;frame=requestAnimationFrame(draw);}
-    function cleanup(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);observer?.disconnect();document.removeEventListener('visibilitychange',refresh);window.removeEventListener('pointermove',pointerMove);window.removeEventListener('blur',pointerReset);window.removeEventListener('pointerout',pointerOut);renderer?.domElement.removeEventListener('webglcontextlost',lost);bloom?.dispose();output?.dispose();composer?.dispose();engine?.dispose();if(!engine&&loadedTextures)Object.values(loadedTextures).forEach(maps=>Object.values(maps).forEach(texture=>texture.dispose()));renderer?.dispose();renderer?.forceContextLoss();renderer?.domElement.remove();runtime.current=null;}
+    function cleanup(){if(disposed)return;disposed=true;cancelAnimationFrame(frame);observer?.disconnect();document.removeEventListener('visibilitychange',refresh);window.removeEventListener('pointermove',pointerMove);window.removeEventListener('blur',pointerReset);window.removeEventListener('pointerout',pointerOut);renderer?.domElement.removeEventListener('webglcontextlost',lost);bloom?.dispose();output?.dispose();composer?.dispose();engine?.dispose();renderer?.dispose();renderer?.forceContextLoss();renderer?.domElement.remove();runtime.current=null;}
     function fail(){travelCallback.current?.(false);el.closest(".presentation")?.style.removeProperty("--arrival-opacity");cleanup();setFallback(true);callback.current?.(4);}
     function lost(e){e.preventDefault();fail();}
     function pointerMove(e){const r=runtime.current;if(!r||r.reduced||e.pointerType==='touch')return;r.pointerTarget.x=(e.clientX/innerWidth-.5)*2;r.pointerTarget.y=-(e.clientY/innerHeight-.5)*2;}
@@ -25,7 +24,7 @@ export function PerformanceUniverse({index,step=0,reduced,introSkip=0,restartTok
     function pointerOut(e){if(!e.relatedTarget)pointerReset();}
     function resize(){const r=runtime.current;if(!r)return;const {width,height}=el.getBoundingClientRect();if(!width||!height)return;renderer.setSize(width,height);composer?.setSize(width,height);r.camera.aspect=width/height;r.camera.updateProjectionMatrix();refresh();}
     function draw(now){
-      const r=runtime.current;if(!r||r.lost||document.hidden)return;
+      const r=runtime.current;if(!r||!engine.ready||r.lost||document.hidden)return;
       const interval=r.index===9?100:r.quality==='low'?50:33;
       if(now-r.last<interval){frame=requestAnimationFrame(draw);return;}
       const dt=r.last?Math.min((now-r.last)/1000,.08):.016;r.last=now;
@@ -57,8 +56,7 @@ export function PerformanceUniverse({index,step=0,reduced,introSkip=0,restartTok
       const canvas=document.createElement('canvas'),context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'});if(!context)throw Error('WebGL unavailable');
       renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true});renderer.info.autoReset=false;renderer.setClearColor(0x0d0f18,0);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
       const low=navigator.hardwareConcurrency<=4||new URLSearchParams(location.search).get('quality')==='low';renderer.presentationQuality=low?'low':'balanced';renderer.setPixelRatio(low?Math.min(devicePixelRatio,.85):Math.min(devicePixelRatio,1.25));el.appendChild(canvas);
-      const [pbr]=await Promise.all([loadPresentationTextures(renderer),preloadAthleteModel().catch(()=>null)]);loadedTextures=pbr;if(disposed){Object.values(pbr).forEach(maps=>Object.values(maps).forEach(texture=>texture.dispose()));return;}
-      const current=props.current,camera=new T.PerspectiveCamera(56,1,.1,180);engine=createPresentationWorld(renderer,camera,refresh,pbr);engine.setChapter(current.index,current.step,{immediate:current.reduced});
+      const current=props.current,camera=new T.PerspectiveCamera(56,1,.1,180);engine=createPresentationWorld(renderer,camera,refresh,fail);engine.setChapter(current.index,current.step,{immediate:current.reduced});
       runtime.current={...current,skipped:false,introElapsed:0,introLast:0,phase:-1,time:0,last:0,frames:0,samples:0,cost:0,camera,quality:low?'low':'balanced',usePost:!low,pointer:new T.Vector2(),pointerTarget:new T.Vector2(),refresh,engine};
       if(!low){composer=new EffectComposer(renderer);composer.setPixelRatio(.75);composer.addPass(new RenderPass(engine.scene,camera));bloom=new UnrealBloomPass(new T.Vector2(640,360),.24,.4,1.1);composer.addPass(bloom);output=new OutputPass();composer.addPass(output);}
       observer=new ResizeObserver(resize);observer.observe(el);resize();document.addEventListener('visibilitychange',refresh);canvas.addEventListener('webglcontextlost',lost);window.addEventListener('pointermove',pointerMove,{passive:true});window.addEventListener('pointerout',pointerOut,{passive:true});window.addEventListener('blur',pointerReset);refresh();

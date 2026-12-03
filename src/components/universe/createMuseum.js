@@ -219,8 +219,7 @@ export function createMuseum(camera,renderer,invalidate,pbrTextures){
   const beamMat=mat(new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{tint:{value:new T.Color('#69cddd')}},vertexShader:'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 vUv;uniform vec3 tint;void main(){float a=pow(sin(vUv.x*3.14159265),4.)*.035*(1.-vUv.y);gl_FragColor=vec4(tint,a);}'}));
   const beam=new T.Mesh(geo(new T.CylinderGeometry(4.8,8,22,48,1,true)),beamMat);beam.position.set(3,11,-5);scene.add(beam);
   const gallery=new T.Group();gallery.add(...scene.children.slice());scene.add(gallery);
-  const wing=createJourneyGallery({fixed,arc,box,stone,metal,floor,geo,mat,pbrTextures});
-  finishArchitecture(wing.group);scene.add(wing.group);
+  let wing;
   // Keep the museum lighting shared when the atrium is behind the camera.
   const sharedLights=[hemi,key,key.target,rim,front];
   scene.add(...sharedLights);
@@ -280,7 +279,7 @@ export function createMuseum(camera,renderer,invalidate,pbrTextures){
     renderer.shadowMap.needsUpdate=true;lastReflectionCamera.setScalar(Infinity);
   }
   function update({now,reduced,pointer,intro,time}){
-    const duration = 1400;
+    const duration = 3000;
     // RAF timestamps refer to the frame boundary, even if React committed later in that frame.
     state.progress=state.immediate||reduced?1:T.MathUtils.clamp((now-state.start)/duration,0,1);
     const t=T.MathUtils.clamp(ease(state.progress),0,1);
@@ -338,9 +337,14 @@ export function createMuseum(camera,renderer,invalidate,pbrTextures){
     for(const light of sharedLights)light.visible=state.index!==0 || gallery.visible;
     if(entryTravel)gallery.visible=entry>0;
     else if(portalTravel && currentCamera.z>55)gallery.visible=false;
-    wing.group.visible=travel>0;
-    wing.setChapter(state.index,featureTravel,state.progress);
-    if(wing.group.visible)wing.update(reduced?0:time,camera.aspect);
+    if (travel > 0 && !wing) {
+      wing = createJourneyGallery({fixed,arc,box,stone,metal,floor,geo,mat,pbrTextures});
+      finishArchitecture(wing.group);
+      scene.add(wing.group);
+    }
+    if (wing) wing.group.visible=travel>0;
+    wing?.setChapter(state.index,featureTravel,state.progress);
+    if(wing?.group.visible)wing.update(reduced?0:time,camera.aspect);
     const exhibit=1-T.MathUtils.smoothstep(travel,0,.35);
     pedestal.visible=exhibit>0;
     const organized=mix*exhibit;
@@ -358,7 +362,7 @@ export function createMuseum(camera,renderer,invalidate,pbrTextures){
     mirror.visible=!lowQuality && !rotunda.room.visible && (travel<.6 || hallFloor);
     mirror.position.set(hallFloor?53:0,.035,hallFloor?-88:-13);
     mirror.scale.x=hallFloor?1.18:1;
-    athletes.update({time:reduced?0:time,panelsVisible:rotunda.room.visible,centralVisible:gallery.visible&&pedestal.visible,centralGain:exhibit,gain:state.index===0?.18+.82*T.MathUtils.smoothstep(intro,1.45,3):1,scatter:.08*(1-mix)});
+    athletes.update({time:reduced?0:time,panelsVisible:rotunda.room.visible,centralVisible:gallery.visible&&pedestal.visible,centralGain:exhibit,gain:state.index===0?.18+.82*T.MathUtils.smoothstep(intro,1.45,3):1,scatter:.72*(1-mix)});
     if(rotunda.room.visible)rotunda.update(state.index===0?intro:5.4,reduced?0:time,entry);
     currentLook.copy(fromLook).lerp(targetLook,t);
     if(entryTravel){

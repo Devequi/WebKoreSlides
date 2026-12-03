@@ -1,0 +1,21 @@
+.demo-users {
+  margin: auto;
+  width: min(480px, 94vw);
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 22px;
+  border: 1px solid #345463;
+  border-radius: 14px;
+  background: #101924;
+  color: #edf7fa;
+  text-align: left;
+}
+.demo-users::backdrop { background: #050910c9; }
+.demo-users header, .demo-users label span { display: flex; align-items: center; gap: 10px; }
+.demo-users header { justify-content: space-between; }
+.demo-users h2 { font-size: 21px; }
+.demo-users section { margin-top: 16px; padding: 16px; background: #172530; border-radius: 8px; }
+.demo-users h3 { color: var(--cyan); font-size: 18px; }
+.demo-users label { display: block; margin-top: 12px; font-size: 14px; }
+.demo-users input { flex: 1; min-width: 0; padding: 8px; color: inherit; background: #0e1820; border: 1px solid #385261; border-radius: 4px; }
+.demo-users p { margin-top: 8px; font-size: 14px; }

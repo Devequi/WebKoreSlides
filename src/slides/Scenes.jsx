@@ -43,7 +43,7 @@ export function Scene({ index, step, setStep, resetKey, next, introPhase=4, skip
   </div>;
   if(index===9)return <div className="hero cinematic-hero closing hero-closing">
     <div className="cinematic-copy"><div className="cinematic-identity"><motion.img layoutId="webkore-identity" transition={{duration:.35}} src="./logo.png" alt="Logo original WebKore"/><span>DO REGISTRO À COMPREENSÃO</span></div>
-    <h1>WEB<span>KORE</span></h1><div className="cinematic-rule"/><h2>Transformando registros<br/><span>em evolução.</span></h2><a className="closing-link" href="https://webkore-dun.vercel.app/" target="_blank" rel="noreferrer">Acessar o WebKore <ExternalLink size={18}/></a><p className="cinematic-description">Obrigado. Vamos às perguntas.</p></div>
+    <h1>WEB<span>KORE</span></h1><div className="cinematic-rule"/><h2>Transformando registros<br/><span>em evolução.</span></h2><a className="closing-link" href="https://webkore-dun.vercel.app/" target="_blank" rel="noreferrer">Acessar o WebKore <ExternalLink size={18}/></a></div>
     <div className="cinematic-credits"><span>TRABALHO DE CONCLUSÃO DE CURSO</span><p>Felipe Devequi <i/> Arthur Sousa Santos</p></div>
   </div>;
   if (index === 1)
