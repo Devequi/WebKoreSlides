@@ -1,5 +1,14 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+let modelBufferPromise;
+export function preloadAthleteModel(){
+  if(!modelBufferPromise)modelBufferPromise=fetch('./models/webkore-athlete.glb').then(response=>{
+    if(!response.ok)throw Error('GLB HTTP '+response.status);
+    return response.arrayBuffer();
+  });
+  return modelBufferPromise;
+}
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 
 const panelClips = ['Offensive Idle','Defeated','Soccer Idle','Header Soccerball','Offensive Idle','Soccer Idle'];
@@ -81,13 +90,11 @@ function stratify(source) {
 export function createAthletes(panels, pedestal, invalidate) {
   const panelMaterial=hologram(false), centralMaterial=hologram(true);
   const actors=[], geometries=new Set(), skeletons=new Set();
-  const controller=new AbortController();
   let started=false, disposed=false, ready=false;
 
   async function load(){
-    const response=await fetch('./models/webkore-athlete.glb',{signal:controller.signal});
-    if(!response.ok)throw Error('GLB HTTP '+response.status);
-    const gltf=await new GLTFLoader().parseAsync(await response.arrayBuffer(),'');
+    const buffer=await preloadAthleteModel();
+    const gltf=await new GLTFLoader().parseAsync(buffer.slice(0),'');
     gltf.scene.traverse(node=>{
       if(node.isSkinnedMesh){
         geometries.add(node.geometry);skeletons.add(node.skeleton);
@@ -137,7 +144,7 @@ export function createAthletes(panels, pedestal, invalidate) {
     },
     get count(){return ready?actors.length:0;},
     dispose(){
-      disposed=true;controller.abort();
+      disposed=true;
       for(const {root,mixer} of actors){mixer.stopAllAction();mixer.uncacheRoot(root);root.removeFromParent();}
       actors.length=0;releaseAssets();panelMaterial.dispose();centralMaterial.dispose();
     }

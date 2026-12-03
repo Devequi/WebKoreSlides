@@ -7,7 +7,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
 
 // Metres, Y up. Both chapters occupy this same atrium and reuse every exhibit.
-export function createMuseum(camera,renderer,invalidate){
+export function createMuseum(camera,renderer,invalidate,pbrTextures){
   const scene=new T.Scene(),geometries=new Set(),materials=new Set(),textures=new Set(),batches=[];
   scene.fog=new T.FogExp2(0x0b1820,.018);
   const geo=g=>(geometries.add(g),g),mat=m=>(materials.add(m),m);
@@ -17,11 +17,14 @@ export function createMuseum(camera,renderer,invalidate){
   for(let i=0;i<pixels.data.length;i+=4){const n=120+rand()*62;pixels.data.set([n,n+3,n+5,255],i);}ctx.putImageData(pixels,0,0);
   ctx.strokeStyle='#737b80';ctx.lineWidth=2;for(let i=0;i<256;i+=64){ctx.strokeRect(i,0,64,128);ctx.strokeRect(i+32,128,64,128);}
   const stoneMap=new T.CanvasTexture(canvas);stoneMap.wrapS=stoneMap.wrapT=T.RepeatWrapping;stoneMap.repeat.set(2,2);stoneMap.colorSpace=T.SRGBColorSpace;textures.add(stoneMap);
+  Object.values(pbrTextures).forEach(maps=>Object.values(maps).forEach(texture=>textures.add(texture)));
   const stone=mat(new T.MeshStandardMaterial({color:0x656a69,map:stoneMap,bumpMap:stoneMap,bumpScale:.17,roughness:.78,metalness:.12}));
   const metal=mat(new T.MeshStandardMaterial({color:0x172e38,roughness:.32,metalness:.58}));
   const pale=mat(new T.MeshStandardMaterial({color:0x91a9ad,map:stoneMap,bumpMap:stoneMap,bumpScale:.08,roughness:.53,metalness:.23}));
   const cyan=mat(new T.MeshBasicMaterial({color:new T.Color('#37d3e7').multiplyScalar(1.7)}));
   const warm=mat(new T.MeshBasicMaterial({color:0xf7dab0}));
+  const instrumentMetal=mat(new T.MeshPhysicalMaterial({color:0x89999b,map:pbrTextures.metal063.color,normalMap:pbrTextures.metal063.normal,normalScale:new T.Vector2(.32,.32),roughnessMap:pbrTextures.metal063.roughness,metalnessMap:pbrTextures.metal063.metalness,metalness:.82,roughness:.32,clearcoat:.28,clearcoatRoughness:.36}));
+  const rubber=mat(new T.MeshStandardMaterial({color:0x101b20,metalness:.12,roughness:.86}));
   const glass=mat(new T.MeshStandardMaterial({color:0x317c8b,transparent:true,opacity:.17,roughness:.25,metalness:.2,depthWrite:false,side:T.DoubleSide}));
   const box=geo(new T.BoxGeometry(1,1,1)),cylinder=geo(new T.CylinderGeometry(1,1,1,48));
   const collections=new Map();
@@ -98,6 +101,30 @@ export function createMuseum(camera,renderer,invalidate){
   finishArchitecture(scene);
   const pedestal=new T.Group();
   pedestal.position.set(3,1,-5);pedestal.rotation.y=-.32;scene.add(pedestal);
+  const exhibitDetails=new T.Group();exhibitDetails.visible=false;scene.add(exhibitDetails);
+  // The exhibit plinth gets a machined, chamfered bearing flange, socketed
+  // fasteners and recessed seal lines. The whole assembly stays dark and matte.
+  const flangeProfile=[[5.48,.56],[5.74,.63],[5.82,.72],[5.82,.79],[5.67,.91],[5.52,.94],[5.43,.91]].map(([r,y])=>new T.Vector2(r,y));
+  const flange=new T.Mesh(geo(new T.LatheGeometry(flangeProfile,128)),instrumentMetal);flange.position.set(3,0,-5);exhibitDetails.add(flange);
+  for(const [radius,y,tube,material] of [[5.53,.945,.018,instrumentMetal],[5.68,.91,.014,rubber],[5.31,.938,.012,rubber]]){
+    const line=new T.Mesh(geo(new T.TorusGeometry(radius,tube,6,128)),material);line.rotation.x=-Math.PI/2;line.position.set(3,y,-5);exhibitDetails.add(line);
+  }
+  const socketGeo=geo(new T.CylinderGeometry(.115,.115,.028,12)),headGeo=geo(new T.CylinderGeometry(.073,.073,.046,8));
+  const sockets=new T.InstancedMesh(socketGeo,rubber,48),heads=new T.InstancedMesh(headGeo,instrumentMetal,48);
+  const detailMatrix=new T.Matrix4(),detailPosition=new T.Vector3(),detailScale=new T.Vector3(1,1,1),detailQuaternion=new T.Quaternion();
+  for(let i=0;i<48;i++){
+    const a=i/48*Math.PI*2,x=3+Math.cos(a)*5.48,z=-5+Math.sin(a)*5.48;
+    detailPosition.set(x,.95,z);detailMatrix.compose(detailPosition,detailQuaternion,detailScale);sockets.setMatrixAt(i,detailMatrix);
+    detailPosition.y=.983;detailMatrix.compose(detailPosition,detailQuaternion,detailScale);heads.setMatrixAt(i,detailMatrix);
+  }
+  exhibitDetails.add(sockets,heads);
+  const undersideGeo=geo(box.clone());
+  const braces=new T.InstancedMesh(undersideGeo,instrumentMetal,24),braceObject=new T.Object3D();
+  for(let i=0;i<24;i++){
+    const a=i/24*Math.PI*2;braceObject.position.set(3+Math.cos(a)*6.25,.015,-5+Math.sin(a)*6.25);
+    braceObject.rotation.set(0,-a,0);braceObject.scale.set(.13,.34,.7);braceObject.updateMatrix();braces.setMatrixAt(i,braceObject.matrix);
+  }
+  exhibitDetails.add(braces);
   const pieces=[],transforms=[];
   function moving(mesh,assembled,broken,ar=[0,0,0],br=[0,0,0]){mesh.position.set(...assembled);mesh.rotation.set(...ar);scene.add(mesh);mesh.castShadow=true;mesh.receiveShadow=true;pieces.push(mesh);transforms.push({a:new T.Vector3(...assembled),b:new T.Vector3(...broken),aq:new T.Quaternion().setFromEuler(new T.Euler(...ar)),bq:new T.Quaternion().setFromEuler(new T.Euler(...br))});}
   const fragments=[[-3,3,-11],[11,3.2,-9],[-3.5,6.7,-14],[12,7.8,-8],[-4,10.6,-10],[13,10.8,-15]];
@@ -111,6 +138,16 @@ export function createMuseum(camera,renderer,invalidate){
     [0.4017792,-2.2635626,0.0281292]
   ];
   const panelPositions=[[8,3.3,-11],[8,6.3,-11],[8,9.3,-11]];
+  const panelEdge=mat(new T.MeshPhysicalMaterial({color:0x8b9899,map:pbrTextures.metal010.color,normalMap:pbrTextures.metal010.normal,normalScale:new T.Vector2(.22,.22),roughnessMap:pbrTextures.metal010.roughness,metalnessMap:pbrTextures.metal010.metalness,metalness:.7,roughness:.34,clearcoat:.2,clearcoatRoughness:.4}));
+  const panelSeal=mat(new T.MeshStandardMaterial({color:0x081117,metalness:.15,roughness:.8}));
+  const frameParts=[],sealParts=[];
+  function panelPart(target,x,y,z,sx,sy,sz){const g=box.clone();g.scale(sx,sy,sz);g.translate(x,y,z);target.push(g);}
+  for(const x of [-1.72,1.72]){panelPart(frameParts,x,0,.16,.12,2.35,.13);panelPart(sealParts,x*.91,0,.145,.045,2.14,.045);}
+  for(const y of [-1.12,1.12]){panelPart(frameParts,0,y,.16,3.55,.12,.13);panelPart(sealParts,0,y*.91,.145,3.30,.045,.045);}
+  for(const x of [-1.52,1.52])for(const y of [-.92,.92])panelPart(frameParts,x,y,.11,.32,.32,.16);
+  const panelFrameGeometry=geo(mergeGeometries(frameParts,false)),panelSealGeometry=geo(mergeGeometries(sealParts,false));
+  frameParts.concat(sealParts).forEach(g=>g.dispose());
+  const panelFastenerGeometry=geo(new T.CylinderGeometry(.055,.055,.026,10));
   const blockInstances=new T.InstancedMesh(box,pale,fragments.length);
   const stripInstances=new T.InstancedMesh(box,cyan,fragments.length);
   for(const batch of [blockInstances,stripInstances]){
@@ -144,6 +181,11 @@ export function createMuseum(camera,renderer,invalidate){
   }
   for(let i=0;i<3;i++){
     const panel=new T.Group(),back=new T.Mesh(box,metal);back.scale.set(3.6,2.4,.18);panel.add(back);
+    panel.add(new T.Mesh(panelSealGeometry,panelSeal),new T.Mesh(panelFrameGeometry,panelEdge));
+    const fasteners=new T.InstancedMesh(panelFastenerGeometry,instrumentMetal,4),fastener=new T.Object3D();
+    fastener.rotation.x=Math.PI/2;
+    let fastenerIndex=0;for(const x of [-1.58,1.58])for(const y of [-.99,.99]){fastener.position.set(x,y,.235);fastener.updateMatrix();fasteners.setMatrixAt(fastenerIndex++,fastener.matrix);}
+    panel.add(fasteners);
     const bars=new T.Group(),signal=new T.Group();panel.add(bars,signal);
     function mark(parent,x,y,width,height){
       const bar=new T.Mesh(box,cyan);bar.scale.set(width,height,.035);bar.position.set(x,y,.12);parent.add(bar);
@@ -177,13 +219,13 @@ export function createMuseum(camera,renderer,invalidate){
   const beamMat=mat(new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{tint:{value:new T.Color('#69cddd')}},vertexShader:'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 vUv;uniform vec3 tint;void main(){float a=pow(sin(vUv.x*3.14159265),4.)*.035*(1.-vUv.y);gl_FragColor=vec4(tint,a);}'}));
   const beam=new T.Mesh(geo(new T.CylinderGeometry(4.8,8,22,48,1,true)),beamMat);beam.position.set(3,11,-5);scene.add(beam);
   const gallery=new T.Group();gallery.add(...scene.children.slice());scene.add(gallery);
-  const wing=createJourneyGallery({fixed,arc,box,stone,metal,floor,geo,mat});
+  const wing=createJourneyGallery({fixed,arc,box,stone,metal,floor,geo,mat,pbrTextures});
   finishArchitecture(wing.group);scene.add(wing.group);
   // Keep the museum lighting shared when the atrium is behind the camera.
   const sharedLights=[hemi,key,key.target,rim,front];
   scene.add(...sharedLights);
   scene.add(mirror);
-  const rotunda=createRotunda(stoneMap);scene.add(rotunda.room);
+  const rotunda=createRotunda(stoneMap,pbrTextures);scene.add(rotunda.room);
   const athletes=createAthletes(rotunda.panels,pedestal,invalidate);
   let journeyTravel=false,featureTravel=false,portalTravel=false;
   let along=0, startAlong=0;
@@ -238,7 +280,7 @@ export function createMuseum(camera,renderer,invalidate){
     renderer.shadowMap.needsUpdate=true;lastReflectionCamera.setScalar(Infinity);
   }
   function update({now,reduced,pointer,intro,time}){
-    const duration=entryTravel?4200:journeyTravel||featureTravel?3350:portalTravel?3200:state.index===4?700:2600;
+    const duration=entryTravel?900:journeyTravel||featureTravel?700:portalTravel?700:state.index===4?500:650;
     // RAF timestamps refer to the frame boundary, even if React committed later in that frame.
     state.progress=state.immediate||reduced?1:T.MathUtils.clamp((now-state.start)/duration,0,1);
     const t=T.MathUtils.clamp(ease(state.progress),0,1);
@@ -291,11 +333,13 @@ export function createMuseum(camera,renderer,invalidate){
       currentCamera.x+=(reveal*.75+(reduced?0:.05*Math.sin(time*.25)))*t;
     }
     rotunda.room.visible=state.index===0 || portalTravel && state.progress<1;
+    exhibitDetails.visible=state.index===1||state.index===2||journeyTravel&&state.progress<1;
     gallery.visible=travel<1 && (state.index!==0 || portalTravel && currentCamera.z<55);
     for(const light of sharedLights)light.visible=state.index!==0 || gallery.visible;
     if(entryTravel)gallery.visible=entry>0;
     else if(portalTravel && currentCamera.z>55)gallery.visible=false;
     wing.group.visible=travel>0;
+    wing.setChapter(state.index,featureTravel,state.progress);
     if(wing.group.visible)wing.update(reduced?0:time,camera.aspect);
     const exhibit=1-T.MathUtils.smoothstep(travel,0,.35);
     pedestal.visible=exhibit>0;
@@ -310,7 +354,8 @@ export function createMuseum(camera,renderer,invalidate){
       panel.children[0].position.y=signal.position.y;
     });
     const hallFloor=currentCamera.z < -27 && travel===1;
-    mirror.visible=!rotunda.room.visible && (travel<.6 || hallFloor);
+    const lowQuality=renderer.presentationQuality==='low';
+    mirror.visible=!lowQuality && !rotunda.room.visible && (travel<.6 || hallFloor);
     mirror.position.set(hallFloor?53:0,.035,hallFloor?-88:-13);
     mirror.scale.x=hallFloor?1.18:1;
     athletes.update({time:reduced?0:time,panelsVisible:rotunda.room.visible,centralVisible:gallery.visible&&pedestal.visible,centralGain:exhibit,gain:state.index===0?.18+.82*T.MathUtils.smoothstep(intro,1.45,3):1,scatter:.08*(1-mix)});
@@ -324,11 +369,11 @@ export function createMuseum(camera,renderer,invalidate){
     camera.position.copy(currentCamera);
     if(!reduced){const gain=featureTravel?1-Math.sin(Math.PI*t):1;camera.position.x+=pointer.x*.32*gain;camera.position.y+=pointer.y*.15*gain;}
     camera.fov=camera.aspect<1?64+travel*5:53;camera.updateProjectionMatrix();camera.lookAt(currentLook);
-    const reflectionChanged=state.progress<1||reflectionAspect!==camera.aspect||camera.position.distanceToSquared(lastReflectionCamera)>.00001;
+    const reflectionChanged=!lowQuality&&(state.progress<1||reflectionAspect!==camera.aspect||camera.position.distanceToSquared(lastReflectionCamera)>.00001);
     mirror.onBeforeRender=reflectionChanged?renderReflection:()=>{};
     lastReflectionCamera.copy(camera.position);
     reflectionAspect=camera.aspect;
-    if(state.progress<1||lastProgress!==state.progress)renderer.shadowMap.needsUpdate=true;
+    if(!lowQuality&&renderer.shadowMap.enabled&&(state.progress<1||lastProgress!==state.progress))renderer.shadowMap.needsUpdate=true;
     lastProgress=state.progress;
     key.intensity=(3100+mix*600)*(1-.64*travel);hemi.intensity=.8+mix*.2;
   }

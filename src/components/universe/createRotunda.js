@@ -37,14 +37,15 @@ function atlas() {
   const texture=new T.CanvasTexture(c);texture.colorSpace=T.SRGBColorSpace;return texture;
 }
 
-export function createRotunda(stoneMap){
+export function createRotunda(stoneMap,pbrTextures){
   const room=new T.Group();room.position.z=origin;
   const geometries=new Set(),materials=new Set(),staticParts=new Map();
   const own=g=>(geometries.add(g),g);
   const material=m=>(materials.add(m),m);
-  const concrete=material(new T.MeshStandardMaterial({color:0x5e6d74,map:stoneMap,bumpMap:stoneMap,bumpScale:.05,roughness:.74,metalness:.17}));
-  const alloy=material(new T.MeshStandardMaterial({color:0x435660,roughnessMap:stoneMap,roughness:.54,metalness:.6}));
+  const concrete=material(new T.MeshStandardMaterial({color:0x899293,map:pbrTextures.concrete.color,normalMap:pbrTextures.concrete.normal,normalScale:new T.Vector2(.28,.28),roughnessMap:pbrTextures.concrete.roughness,aoMap:pbrTextures.concrete.ao,aoMapIntensity:.62,roughness:.82,metalness:.08}));
+  const alloy=material(new T.MeshStandardMaterial({color:0x879394,map:pbrTextures.metal010.color,normalMap:pbrTextures.metal010.normal,normalScale:new T.Vector2(.2,.2),roughnessMap:pbrTextures.metal010.roughness,metalnessMap:pbrTextures.metal010.metalness,roughness:.46,metalness:.66}));
   const dark=material(new T.MeshStandardMaterial({color:0x132129,roughness:.46,metalness:.25}));
+  const niche=material(new T.MeshPhysicalMaterial({color:0x52626a,roughness:.68,metalness:.12,transparent:true,opacity:.30,depthWrite:false}));
   const trim=material(new T.MeshBasicMaterial({color:0x27b7c8}));
   const lamp=material(new T.MeshBasicMaterial({color:0xe0c5a0}));
   const glass=material(new T.MeshBasicMaterial({color:0x21404c,transparent:true,opacity:.28,side:T.DoubleSide,depthWrite:false}));
@@ -52,6 +53,7 @@ export function createRotunda(stoneMap){
   const add=(geo,mat,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{
     const g=geo.index?geo.toNonIndexed():geo.clone();
     g.scale(sx,sy,sz);g.rotateX(rx);g.rotateY(ry);g.rotateZ(rz);g.translate(x,y,z);
+    if(mat===concrete&&g.getAttribute('uv'))g.setAttribute('uv2',g.getAttribute('uv').clone());
     if(!staticParts.has(mat))staticParts.set(mat,[]);staticParts.get(mat).push(g);
   };
   function annulus(inner,outer,h,start=0,sweep=TAU){
@@ -91,23 +93,27 @@ export function createRotunda(stoneMap){
     add(seam,z===portalZ?sealLight:trim,0,portalY,z+.09);
   }
   const panels=[];
-  // Outer exhibits are seen obliquely from the central aisle. Turn the
-  // shoulders further inward so that this viewpoint still reads in three quarters.
-  const exhibitYaw=[1.18,.91,.82,1.11,1.02,.76];
-  const setback=[1.72,1.52,1.35,1.63,1.58,1.40];
+  // Each side follows a diagonal gallery line: near/outside, middle, then
+  // deeper/inside. These are the paired pedestal centers and niche planes.
+  const exhibitYaw=[.46,.26,.12,.46,.26,.12];
+  const exhibitX=[10.1,13.6,14.0],pedestalZ=[10,0,-12],panelZ=[8,-2,-14];
   const base=annulus(.01,1.26,.24);
   const inset=annulus(1.08,1.105,.018);
   for(let i=0;i<6;i++){
-    const side=i<3?-1:1,depth=i%3,x=side*(14-depth*2.05),z=4-depth*6,angle=-side*.27;
-    add(box,dark,x,7,z,4.25,7.7,.15,0,angle);
-    add(box,trim,x,3.17,z+.09,4.25,.035,.12,0,angle);
-    add(box,alloy,x,11,z,.04,3,.04);
+    const side=i<3?-1:1,depth=i%3,x=side*exhibitX[depth],z=pedestalZ[depth],wallZ=panelZ[depth],angle=-side*.16;
+    add(box,niche,x,7,wallZ,2.8,7.4,.42,0,angle);
+    // Recessed niche trim and a small overhead light make each bay read as
+    // part of the wall, with no extra mesh/material draw calls after batching.
+    add(box,alloy,x-side*1.28,7,wallZ+.23,.12,7.35,.12,0,angle);
+    add(box,alloy,x+side*1.28,7,wallZ+.23,.12,7.35,.12,0,angle);
+    add(box,trim,x,3.30,wallZ+.25,2.72,.045,.08,0,angle);
+    add(box,trim,x,10.62,wallZ+.23,2.72,.045,.08,0,angle);
+    add(box,alloy,x,11.1,wallZ,.06,.9,.08,0,angle);
     const anchor=new T.Group();
-    const exhibitX=x+side*(depth===2?.62:.12);
-    const exhibitZ=z+setback[i];
-    add(base,alloy,exhibitX,3.33,exhibitZ,1,1,.82);
-    add(inset,trim,exhibitX,3.457,exhibitZ,1,1,.82);
-    anchor.position.set(exhibitX,3.46,exhibitZ);
+    const anchorX=x-side*.45,anchorZ=z;
+    add(base,alloy,anchorX,3.33,anchorZ,1,1,.82);
+    add(inset,trim,anchorX,3.457,anchorZ,1,1,.82);
+    anchor.position.set(anchorX,3.46,anchorZ);
     anchor.rotation.y=-side*exhibitYaw[i];
     room.add(anchor);panels.push(anchor);
   }
@@ -185,6 +191,26 @@ export function createRotunda(stoneMap){
   // The flat lower shoe is exposed as it crosses the circular opening.
   add(box,steel,0,-aperture+.19,.16,diameter,.38,.22);
   add(box,edge,0,-aperture+.30,.28,diameter,.055,.035);
+
+  // Machined seal races and captive fasteners give the iris door a readable
+  // pressure-rated assembly instead of a stack of featureless slabs.
+  const machined=gateFinish(new T.MeshPhysicalMaterial({color:0x819092,map:pbrTextures.metal010.color,normalMap:pbrTextures.metal010.normal,normalScale:new T.Vector2(.24,.24),roughnessMap:pbrTextures.metal010.roughness,metalnessMap:pbrTextures.metal010.metalness,metalness:.72,roughness:.3,clearcoat:.25,clearcoatRoughness:.36}));
+  const gasket=gateFinish(new T.MeshStandardMaterial({color:0x101b20,metalness:.18,roughness:.82}));
+  for(const [inner,outer,z] of [[4.77,4.89,.275],[5.08,5.16,.22]]){
+    add(annulus(inner,outer,.055),machined,0,0,z,1,1,1,Math.PI/2);
+  }
+  add(annulus(4.89,4.98,.035),gasket,0,0,.27,1,1,1,Math.PI/2);
+  const captiveBolt=own(new T.CylinderGeometry(.075,.075,1,8));
+  const boltRadius=4.99;
+  for(let i=0;i<24;i++){
+    const a=i*Math.PI/12;
+    add(captiveBolt,machined,Math.cos(a)*boltRadius,Math.sin(a)*boltRadius,.30,.72,.055,.72,Math.PI/2);
+  }
+  // Three locking dogs sit inside the seal and align with the door's crossbars.
+  for(const y of [-3.35,0,3.35]){
+    add(box,gasket,0,y,.225,1.2,.26,.12);
+    add(box,machined,0,y,.315,.72,.10,.045);
+  }
   finishBatch(leaf);
   const gateLight=new T.PointLight(0xaacbd5,105,15,1.6);
   gateLight.position.set(-2.8,3.5,4);gate.add(gateLight);

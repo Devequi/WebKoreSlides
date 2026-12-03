@@ -1,14 +1,14 @@
 export const slides = [
   ["Abertura", "Cada treino conta. Cada evolução importa."],
-  ["O problema", "O desafio não é apenas registrar. É acompanhar a evolução."],
-  ["A solução", "Do registro à decisão."],
+  ["O problema", "O desempenho existe. As informações estão dispersas."],
+  ["A solução", "Uma plataforma. Uma visão completa do desempenho."],
   ["Jornada do usuário", "Uma equipe. Um fluxo conectado."],
-  ["Funcionalidades", "O produto, de perto."],
-  ["Arquitetura", "Cada camada tem um propósito."],
-  ["Dados e segurança", "Conectar dados. Delimitar acessos."],
-  ["Desenvolvimento", "Da modelagem à experiência."],
-  ["Resultados e futuro", "Uma base concreta. Novos caminhos."],
-  ["Conclusão", "Informação que acompanha a evolução."],
+  ["Funcionalidades", "Mais do que registrar. Entender o desempenho."],
+  ["Como funciona", "Da interação à informação."],
+  ["Segurança", "Cada usuário acessa apenas o que deve."],
+  ["Resultados e validação", "Da proposta ao sistema funcional."],
+  ["Próximos passos", "O próximo passo do WebKore."],
+  ["Conclusão", "Transformando registros em evolução."],
 ].map(([name, title], id) => ({ id, name, title }));
 export const problems = [
   {
@@ -66,56 +66,47 @@ export const journey = [
 ];
 export const features = [
   {
-    name: "Equipes",
-    title: "Organização desde a entrada.",
-    text: "Código de acesso, solicitações e vínculos aprovados. Cada treinador gerencia suas próprias equipes.",
-    source:
-      "src/paginas/treinador/LobbyTreinador.jsx · server/src/rotas/times.rotas.js",
+    name: "Centralização",
+    title: "Um ambiente para acompanhar a equipe.",
+    text: "Equipes, treinos, presenças, avaliações e histórico ficam conectados no mesmo fluxo.",
+    source: "Equipes · Treinos · Avaliações · Histórico",
   },
   {
-    name: "Treinos",
-    title: "O registro de cada treinamento.",
-    text: "Treinos físicos, coletivos, mistos e jogos. Controle de presença e histórico expansível.",
-    source:
-      "src/paginas/treinador/treinamentosPagina.jsx · server/src/rotas/treinamentos.rotas.js",
+    name: "Personalização",
+    title: "Critérios conforme o perfil.",
+    text: "No futsal, linha e goleiro têm perfis próprios; pesos podem ser configurados por equipe.",
+    source: "Perfis de linha e goleiro · pesos configuráveis",
   },
   {
-    name: "Avaliações",
-    title: "Perfis diferentes. Critérios próprios.",
-    text: "No futsal, linha e goleiro possuem perfis de avaliação. Critérios são configuráveis; novas avaliações usam média aritmética.",
-    source: "shared/evaluations.js · src/componentes/ui/AvaliacaoPosicao.jsx",
+    name: "Visão individual",
+    title: "O atleta acompanha seus registros.",
+    text: "Presenças, avaliações e histórico pessoal ficam disponíveis após o vínculo aprovado.",
+    source: "Área do atleta · histórico próprio",
   },
   {
-    name: "Evolução",
-    title: "Uma trajetória que pode ser consultada.",
-    text: "Gráficos individuais e da equipe, médias e histórico. O atleta consulta apenas seus próprios registros.",
-    source:
-      "src/componentes/charts/GraficoEvolucaoEquipe.jsx · src/utils/individualEvolution.js",
-  },
-  {
-    name: "Relatórios",
-    title: "Do histórico para uma planilha.",
-    text: "Exportação CSV com presença, notas e critérios registrados. Campos são escapados para reduzir execução de fórmulas.",
-    source: "src/services/reports.js · downloadTeamReport",
+    name: "Apoio à decisão",
+    title: "Indicadores com contexto esportivo.",
+    text: "Médias, estatísticas e rankings ajudam a interpretar os registros da equipe.",
+    source: "Indicadores e histórico · exportação CSV",
   },
 ];
 export const architecture = [
   {
     name: "Interface",
-    tech: "React 19 · Vite 7 · Recharts",
+    tech: "React · Vite · Recharts",
     text: "Páginas de treinador e atleta, componentes reutilizáveis e gráficos. Serviços HTTP conectam a interface à API.",
     files: "src/hooks/useWebKoreData.js · src/services/api.js",
   },
   {
-    name: "API",
-    tech: "Node.js · Express 4",
-    text: "Rotas de autenticação, equipes e treinos. Middlewares verificam a sessão, validam entradas e aplicam limites de requisição.",
+    name: "Processamento",
+    tech: "API · regras de negócio",
+    text: "O servidor valida a sessão, aplica permissões e regras antes de processar cada operação.",
     files: "server/src/aplicativo.js · server/src/rotas/",
   },
   {
-    name: "Dados",
-    tech: "Prisma 6 · MySQL",
-    text: "Modelos relacionais preservam vínculos, treinos e avaliações. Snapshots mantêm os critérios históricos independentes da configuração atual.",
+    name: "Armazenamento",
+    tech: "Banco relacional",
+    text: "Equipes, treinos e avaliações ficam organizados para consulta do histórico.",
     files: "prisma/schema.prisma · server/src/lib/avaliacoes.js",
   },
 ];
@@ -203,16 +194,12 @@ export const results = [
 ];
 export const future = [
   [
-    "Integração com inteligência artificial",
-    "Possibilidade futura para apoiar a interpretação dos registros.",
+    "Experiência instalável (PWA)",
+    "Atalho na tela inicial e acesso mais prático durante os treinos. Recursos offline exigem implementação futura de sincronização.",
   ],
   [
-    "Suporte a funcionamento offline",
-    "Possível evolução que exige planejamento de sincronização e consistência dos dados.",
-  ],
-  [
-    "Evolução dos relatórios",
-    "Avaliar PDF e relatórios adicionais conforme a necessidade.",
+    "Assistente para relatórios",
+    "Uma IA poderá resumir históricos e comparar períodos, respeitando permissões e privacidade. Ela apoiaria a leitura dos dados, sem substituir o treinador.",
   ],
 ];
 export const demoSeries = [6.1, 6.8, 6.5, 7.4, 7.8, 8.2].map((nota, i) => ({

@@ -169,6 +169,8 @@ export default function App() {
       const keys = [
         "ArrowRight",
         "ArrowLeft",
+        "PageDown",
+        "PageUp",
         " ",
         "Home",
         "End",
@@ -186,6 +188,8 @@ export default function App() {
       else if (e.key.toLowerCase() === "r") restart();
       else if (e.key.toLowerCase() === "e") reset();
       else if (e.key.toLowerCase() === "n") setPresenterPanel(v=>!v);
+      else if (e.key === "PageDown") go(index + 1);
+      else if (e.key === "PageUp") go(index - 1);
       else if (e.key === "ArrowLeft") {
         back();
       } else {
@@ -282,7 +286,7 @@ export default function App() {
               initial={{ opacity: 0, x: index === 2 ? 0 : 24, y: [3,6,8].includes(index) ? 18 : 0, scale: index === 9 ? 0.97 : 1 }}
               animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
               exit={{ opacity: 0, x: index === 1 ? -32 : -12, y: index === 8 ? -14 : 0 }}
-              transition={{ duration: reduced || systemReduced ? 0 : 0.24 }}
+              transition={{ duration: reduced || systemReduced ? 0 : 0.35 }}
             >
               {index !== 0 && index !== 9 && (
                 <div className="slide-heading">
