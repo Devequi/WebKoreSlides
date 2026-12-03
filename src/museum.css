@@ -100,3 +100,7 @@
 .solution-profiles dl>div:first-child{padding-right:16px;}
 .solution-profiles dl>div+div{padding-left:16px;border-left:1px solid #39535f;}
 .presentation[data-universe-chapter='2'] .performance-universe:after{background:linear-gradient(90deg,#08101aef,#08101ae0 31%,#08101a69 47%,transparent 65%);}
+
+.presentation:is([data-universe-chapter='1'], [data-universe-chapter='2'], [data-universe-chapter='3'], [data-universe-chapter='4']) .performance-universe::after {
+  background-color: rgb(4 10 16 / 16%);
+}
