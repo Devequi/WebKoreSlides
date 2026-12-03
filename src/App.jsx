@@ -279,8 +279,13 @@ export default function App() {
               aria-label={`Slide ${index + 1}: ${slides[index].name}`}
               initial={{ opacity: 0, x: index === 2 ? 0 : 24, y: [3,6,8].includes(index) ? 18 : 0, scale: index === 9 ? 0.97 : 1 }}
               animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-              exit={{ opacity: 0, x: index === 1 ? -32 : -12, y: index === 8 ? -14 : 0 }}
-              transition={{ duration: reduced || systemReduced ? 0 : 3 }}
+              exit={{
+                opacity: 0,
+                x: index === 1 ? -32 : -12,
+                y: index === 8 ? -14 : 0,
+                transition: { duration: reduced || systemReduced ? 0 : 0.15, ease: "easeOut" },
+              }}
+              transition={{ duration: reduced || systemReduced ? 0 : index < 5 ? 3 : 1.5 }}
             >
               {index !== 0 && index !== 9 && (
                 <div className="slide-heading">

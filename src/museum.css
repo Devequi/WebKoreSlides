@@ -19,7 +19,12 @@
 .rotunda-title h1{transition-delay:.12s;}.rotunda-title p{transition-delay:.32s;}
 .rotunda-opening:is([data-phase='0'],[data-phase='1']) .rotunda-title>*,
 .rotunda-opening[data-phase='2'] .rotunda-start{opacity:0;translate:0 7px;}
-.presentation[data-universe-chapter='0'] .performance-universe:after{background:radial-gradient(ellipse 32% 34% at 50% 55%,#031019d6,transparent),linear-gradient(0deg,#07121a85,transparent 18%,transparent 85%,#06101950);}
+.presentation[data-universe-chapter='0'] .performance-universe:after {
+  background:
+    radial-gradient(ellipse farthest-corner at 50% 50%, transparent 32%, #030a1114 55%, #030a114d 80%, #030a118c 100%),
+    radial-gradient(ellipse 32% 34% at 50% 55%, #03101999, transparent),
+    linear-gradient(0deg, #07121a55, transparent 18%, transparent 85%, #06101940);
+}
 .presentation[data-universe-chapter='0'] .performance-universe:after{transition:opacity .45s;}
 .presentation[data-universe-chapter='0']:is([data-arena-phase='0'],[data-arena-phase='1']) .performance-universe:after{opacity:.18;}
 .presentation[data-universe-chapter='0'] :is(.topbar,.bottom-bar){opacity:.48;background:transparent;border-color:transparent;transition:opacity .2s;}
