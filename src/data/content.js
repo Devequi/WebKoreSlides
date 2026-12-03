@@ -190,7 +190,6 @@ export const results = [
   "Treinos, presença e avaliações",
   "Gráficos individuais e da equipe",
   "Perfis de linha e goleiro no futsal",
-  "Exportação de relatórios CSV",
 ];
 export const future = [
   [

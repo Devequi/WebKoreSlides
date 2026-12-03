@@ -8,7 +8,7 @@ export const notes = [
  ['Percorrer as cinco funcionalidades pelo mesmo comando de avançar.','No futsal há perfis próprios de linha e goleiro. Novas avaliações usam média aritmética.','Relatórios disponíveis em CSV; imagem mostra a tela real de origem dos dados.'],
  ['Interface React; API Express; persistência Prisma/MySQL.','O fluxo conceitual é Interface → Processamento → Armazenamento.'],
  ['O JWT é enviado como Bearer; /auth/me restaura a sessão.','Treinadores gerenciam equipes próprias; atletas consultam os dados das equipes após aprovação.','A API limita equipes e registros conforme conta e perfil; esconder controles não protege uma rota.'],
- ['Funcionalidades são demonstradas em dados fictícios; não representam métricas empíricas de impacto.','A suíte contém testes de sessão, permissões, avaliações e exportação. Resultados de validação precisam ser reportados por execução.','O produto exige API e banco; a apresentação local usa fixtures e não opera em produção.'],
+ ['Funcionalidades são demonstradas em dados fictícios; não representam métricas empíricas de impacto.','A suíte contém testes de sessão, permissões e avaliações. Resultados de validação precisam ser reportados por execução.','O produto exige API e banco; a apresentação local usa fixtures e não opera em produção.'],
  ['PWA e assistente para relatórios são propostas futuras, sem prazo anunciado.','Offline não está disponível; exigiria sincronização e consistência.','IA apoiaria interpretação e manteria o treinador responsável pela decisão.'],
  ['Retomar a contribuição e abrir para perguntas.','O botão abre o WebKore em nova aba para uma demonstração ao vivo.']
 ];
