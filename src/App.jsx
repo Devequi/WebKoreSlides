@@ -286,7 +286,7 @@ export default function App() {
               initial={{ opacity: 0, x: index === 2 ? 0 : 24, y: [3,6,8].includes(index) ? 18 : 0, scale: index === 9 ? 0.97 : 1 }}
               animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
               exit={{ opacity: 0, x: index === 1 ? -32 : -12, y: index === 8 ? -14 : 0 }}
-              transition={{ duration: reduced || systemReduced ? 0 : 0.35 }}
+              transition={{ duration: reduced || systemReduced ? 0 : 1.4 }}
             >
               {index !== 0 && index !== 9 && (
                 <div className="slide-heading">

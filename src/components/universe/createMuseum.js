@@ -280,7 +280,7 @@ export function createMuseum(camera,renderer,invalidate,pbrTextures){
     renderer.shadowMap.needsUpdate=true;lastReflectionCamera.setScalar(Infinity);
   }
   function update({now,reduced,pointer,intro,time}){
-    const duration=entryTravel?900:journeyTravel||featureTravel?700:portalTravel?700:state.index===4?500:650;
+    const duration = 1400;
     // RAF timestamps refer to the frame boundary, even if React committed later in that frame.
     state.progress=state.immediate||reduced?1:T.MathUtils.clamp((now-state.start)/duration,0,1);
     const t=T.MathUtils.clamp(ease(state.progress),0,1);

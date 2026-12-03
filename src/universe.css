@@ -44,3 +44,24 @@
 @media(max-width:900px){.performance-universe.visible{opacity:.8!important;}.slide-2 .slide-heading,.slide-8 .slide-heading,.slide-5 .slide-heading,.slide-7 .slide-heading{align-self:stretch;text-align:left;}.hero-opening .cinematic-copy,.hero-closing .cinematic-copy{top:auto;}.cinematic-identity>span{font-size:11px;letter-spacing:.08em;}.opening-actions .skip-intro{min-width:180px;}}
 @media(prefers-reduced-motion:reduce){.performance-universe,.cinematic-hero *{transition:none!important;}}
 @media(min-width:901px){.problem-item{padding:10px 0;gap:22px;}.problem-item p{max-width:430px;}.problem-chain .insight{padding-top:12px;font-size:16px;}.solution-copy,.problem-chain{isolation:isolate;}.solution-copy:before,.problem-chain:before{content:'';position:absolute;inset:-22px -26px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse,#0d0f18c9 0%,#0d0f189e 58%,transparent 80%);}}
+
+/* Keep the closing credits below the invitation, even on short projectors. */
+.hero.hero-closing {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  align-items: center;
+  gap: clamp(16px, 3vh, 32px);
+  min-height: 0;
+  overflow-y: auto;
+}
+.hero.hero-closing > .cinematic-copy,
+.hero.hero-closing > .cinematic-credits {
+  position: static;
+  flex: none;
+  padding-top: 0;
+  margin: 0;
+}
+.hero.hero-closing .cinematic-description {
+  margin-top: clamp(10px, 2vh, 20px);
+}
